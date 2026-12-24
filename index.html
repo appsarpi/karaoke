@@ -350,6 +350,7 @@ dialog a:not(.btn){color:var(--azul)}
     <li>Na chave criada, em Restrições de aplicativo, escolha Sites e adicione: <strong id="s-site"></strong></li>
     <li>Em Restrições de API, marque só YouTube Data API v3. Salve, copie a chave e cole aqui.</li>
   </ol></details>
+  <details><summary>Registro (para resolver problemas)</summary><pre id="s-registro" style="white-space:pre-wrap;font-size:14px;color:var(--suave)"></pre></details>
   <label>Pausa entre as músicas <select id="s-pausa"><option value="0">Sem pausa</option><option value="6">6 segundos</option><option value="12">12 segundos</option><option value="20">20 segundos</option></select></label>
   <label class="linha"><input type="checkbox" id="s-controle"> Deixar os celulares pausarem e pularem músicas</label>
   <div class="pe" style="justify-content:space-between"><button type="button" class="btn nu" id="s-sala">Trocar código da sala</button>
@@ -479,6 +480,8 @@ function mudou() {
 
 /* ---------- 4. PLAYER (YouTube IFrame Player API) ---------- */
 let player = null, playerPronto = false, relogio = null, vigia = null, tentativaApi = null;
+let durVista = 0, retomadas = 0; // maior duração vista (anúncios têm duração menor) e quantas vezes já retomamos
+let anterior = null;       // última música, para o botão "Voltar"
 let comecou = false;       // o vídeo atual já tocou? (ignora avisos atrasados do vídeo anterior)
 const ERROS = {
   2: "O link deste vídeo está com problema.", 5: "O navegador não conseguiu tocar este vídeo.",
@@ -498,7 +501,7 @@ function carregaApi() {
 }
 async function toca(inicio = 0) {
   const m = E.atual; if (!m) return;
-  E.fase = "tocando"; comecou = false; posicao = inicio; mudou(); acordada();
+  E.fase = "tocando"; comecou = false; posicao = inicio; durVista = 0; retomadas = 0; registra("toca", m.titulo + " em " + inicio + "s"); mudou(); acordada();
   try { await carregaApi(); } catch (e) { if (E.atual === m) falhou("O YouTube não carregou. Confira a internet."); return; }
   if (E.atual !== m || E.fase !== "tocando") return;
   clearTimeout(vigia);
@@ -515,7 +518,10 @@ async function toca(inicio = 0) {
           if (E.atual !== m) player.loadVideoById(E.atual.video, posicao); else player.playVideo();
         },
         onStateChange: ev => estadoDoVideo(ev.data),
-        onError: ev => { if (E.atual && (E.fase === "tocando" || E.fase === "pausado")) falhou(ERROS[ev.data] || "Este vídeo não está disponível."); },
+        onError: ev => { if (!E.atual || (E.fase !== "tocando" && E.fase !== "pausado")) return;
+          registra("erro do YouTube", ev.data);
+          if (comecou && retoma()) return; // já estava tocando: tenta seguir do mesmo ponto antes de desistir
+          falhou(ERROS[ev.data] || "Este vídeo não está disponível."); },
         onAutoplayBlocked: () => recado("O navegador segurou o som. Clique no play dentro do vídeo.", true)
       }
     });
@@ -530,10 +536,35 @@ function estadoDoVideo(s) {
   else if (s === 2 && E.fase !== "pausado") { E.fase = "pausado"; mudou(); }
 }
 function paraVideo() { clearTimeout(vigia); if (playerPronto) player.stopVideo(); }
-function terminou() { const c = E.atual.cantor; confete(); proxima(c); }
+function terminou() {
+  // O YouTube às vezes avisa "fim" antes da hora (num anúncio ou falha de rede). Só avança se o vídeo chegou perto do fim.
+  const t = player.getCurrentTime() || 0;
+  registra("fim", Math.round(t) + "s de " + Math.round(durVista) + "s");
+  const d = player.getDuration() || 0, fimDeVerdade = d > 90 && t >= d - 3; // mais de 90 s: não é anúncio
+  if (!fimDeVerdade && durVista && durVista - t > 8 && retoma()) return;
+  const c = E.atual.cantor; confete(); proxima(c);
+}
+function retoma() {
+  if (retomadas >= 3) return false;
+  retomadas++; comecou = false; registra("retomou", posicao + "s");
+  recado("O vídeo parou antes da hora. Continuando de onde estava.", true);
+  const m = E.atual; setTimeout(() => { if (E.atual === m && E.fase === "tocando") player.loadVideoById(m.video, posicao); }, 300);
+  return true;
+}
+// Volta para a música que acabou de sair (pulada sem querer, por exemplo)
+function volta() {
+  if (!anterior) return;
+  clearInterval(relogio); paraVideo();
+  if (E.atual) E.fila.unshift(E.atual);
+  E.atual = anterior.item; const pos = anterior.pos; anterior = null; iniciado = true; toca(pos);
+}
+const botaoVolta = () => anterior ? el("button", { class: "btn", onclick: volta }, (anterior.pos ? "Voltar para " : "Cantar de novo: ") + anterior.item.titulo.slice(0, 40)) : "";
+// Registro curto do que aconteceu, para descobrir problemas (fica só neste navegador)
+function registra(o, detalhe) { const l = memoria.le("registro", []); l.push(new Date().toLocaleTimeString("pt-BR") + "  " + o + (detalhe !== undefined ? ": " + detalhe : "")); memoria.grava("registro", l.slice(-40)); }
 
 function proxima(aplaudido) {
   clearInterval(relogio); paraVideo();
+  if (E.atual) anterior = { item: E.atual, pos: aplaudido || E.fase === "erro" ? 0 : posicao };
   E.atual = E.fila.shift() || null; posicao = 0;
   if (!E.atual) { E.fase = "parado"; mudou(); if (aplaudido) recado("Palmas para " + aplaudido + "!"); return; }
   const pausa = memoria.le("pausa", CONFIG.pausaPadrao);
@@ -564,7 +595,8 @@ function alterna() {
   if (!playerPronto) return;
   if (E.fase === "tocando") player.pauseVideo(); else if (E.fase === "pausado") player.playVideo();
 }
-function pula() {
+function pula(quem = "computador") {
+  registra("pulou", quem);
   if (!E.atual && !E.fila.length) return;
   if (!iniciado) { if (E.atual) { E.atual = null; posicao = 0; } if (E.fila.length) return comeca(); return mudou(); }
   proxima();
@@ -579,6 +611,8 @@ function aplicaVolume() {
 function andamento() {
   if (!playerPronto || !E.atual || (E.fase !== "tocando" && E.fase !== "pausado")) return;
   const t = player.getCurrentTime() || 0, d = player.getDuration() || 0;
+  if (comecou && d > durVista) durVista = d; // antes de começar, o player ainda informa a duração do vídeo anterior
+  if (d < durVista - 2) return; // é um anúncio: não conta como posição da música
   $("a-titulo").style.setProperty("--p", d ? (100 * t / d).toFixed(2) + "%" : "0%");
   if (Math.abs(t - posicao) >= 5 && t > 0) { posicao = Math.floor(t); salva(); }
 }
@@ -728,7 +762,7 @@ async function recebePedido(d) {
   }
   else if (E.controle && (d.t === "alterna" || d.t === "pula")) {
     if (!iniciado) return responde({ erro: "Aperte Começar no computador primeiro." });
-    if (d.t === "alterna") alterna(); else pula();
+    if (d.t === "alterna") alterna(); else { pula("celular"); recado("Um celular pulou a música"); }
     responde({ ok: true });
   }
 }
@@ -820,7 +854,7 @@ function desenhaPalco() {
   if (E.fase === "anuncio") c.replaceChildren(
     E.aplaudido ? el("p", {}, "Palmas para " + E.aplaudido + "! Agora é a vez de") : el("p", {}, "Agora é a vez de"),
     el("div", { class: "quem" }, m.cantor), el("div", { class: "musica" }, m.titulo), el("div", { class: "conta" }, "Começa em " + E.conta),
-    el("div", { class: "acoes" }, el("button", { class: "btn", onclick: alterna }, "Começar já")));
+    el("div", { class: "acoes" }, el("button", { class: "btn", onclick: alterna }, "Começar já"), botaoVolta()));
   else if (E.fase === "erro") c.replaceChildren(
     el("div", { class: "musica" }, E.erro), el("p", {}, m.titulo + ", pedida por " + m.cantor),
     E.conta ? el("div", { class: "conta" }, "Próxima música em " + E.conta) : "",
@@ -829,9 +863,9 @@ function desenhaPalco() {
   else if (E.fase === "pronto") { const v = m || E.fila[0]; c.replaceChildren(
     el("p", {}, m ? "Continuar de onde parou" : "Tudo pronto. Quem abre a noite é"), el("div", { class: "quem" }, v.cantor), el("div", { class: "musica" }, v.titulo),
     el("div", { class: "acoes" }, el("button", { class: "btn forte", onclick: comeca }, icone("play"), m ? "Continuar" : "Começar"))); }
-  else if (!c.querySelector(".chamada")) c.replaceChildren(
+  else if (!c.querySelector(".chamada") || c.anterior !== anterior) { c.anterior = anterior; c.replaceChildren(
     el("div", { class: "chamada" }, el("span", { class: "pinta" }, "Escolha sua música e solte a voz!")),
-    el("p", {}, "Pesquise uma música ou aponte a câmera do celular para o código."));
+    el("p", {}, "Pesquise uma música ou aponte a câmera do celular para o código."), anterior ? el("div", { class: "acoes" }, botaoVolta()) : ""); }
 }
 function desenhaFila() {
   if (vistas) E.fila.forEach(m => { if (!vistas.has(m.id)) { novas.add(m.id); setTimeout(() => novas.delete(m.id), 1600); } });
@@ -915,7 +949,7 @@ async function confirmaLink(ev) {
 // ---- ajustes ----
 function abreAjustes() {
   $("s-chave").value = memoria.le("chave", ""); $("s-pausa").value = memoria.le("pausa", CONFIG.pausaPadrao); $("s-controle").checked = E.controle;
-  $("s-site").textContent = location.origin + "/*"; $("s-teste").hidden = true; $("d-ajustes").showModal();
+  $("s-site").textContent = location.origin + "/*"; $("s-teste").hidden = true; $("s-registro").textContent = memoria.le("registro", []).join("\n") || "Nada por enquanto."; $("d-ajustes").showModal();
 }
 async function salvaAjustes(ev) {
   ev.preventDefault();
@@ -979,7 +1013,8 @@ addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-fecha]").forEach(b => b.onclick = () => b.closest("dialog").close());
   const pedeControle = t => pede({ t }).then(r => r.erro && recado(r.erro, true));
   $("b-play").onclick = () => CONVIDADO ? pedeControle("alterna") : alterna();
-  $("b-prox").onclick = () => CONVIDADO ? pedeControle("pula") : pula();
+  $("b-prox").onclick = () => CONVIDADO ? confirma("Pular esta música?", E.atual ? E.atual.cantor + " ainda está cantando." : "A próxima da fila vai começar.", "Pular", () => pedeControle("pula")) : pula();
+  $("controles").addEventListener("click", e => { if (e.detail) document.activeElement.blur(); }); // senão a barra de espaço repetiria o último botão
 
   if (CONVIDADO) {
     document.body.classList.add("convidado"); desenha(); entraNaSala();
@@ -992,7 +1027,7 @@ addEventListener("DOMContentLoaded", () => {
   const s = memoria.le("sessao", null);
   if (s) { E.fila = Array.isArray(s.fila) ? s.fila : []; E.atual = s.atual || null; posicao = s.posicao || 0; if (E.atual) E.fase = "pronto"; }
   E.controle = memoria.le("controle", false);
-  mudou(); aplicaVolume(); setInterval(andamento, 400);
+  registra("página aberta"); mudou(); aplicaVolume(); setInterval(andamento, 400);
 
   $("volume").oninput = e => { volume = +e.target.value; mudo = false; memoria.grava("volume", volume); aplicaVolume(); };
   $("b-mudo").onclick = () => { mudo = !mudo; aplicaVolume(); };
@@ -1012,12 +1047,14 @@ addEventListener("DOMContentLoaded", () => {
   };
   document.addEventListener("fullscreenchange", mudouCheia); document.addEventListener("webkitfullscreenchange", mudouCheia);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && E.fase === "tocando") acordada(); });
-  // Atalhos: espaço toca/pausa, N próxima, T modo TV, F tela cheia, Esc sai do modo TV
+  // Atalhos: espaço toca/pausa, F tela cheia (no modo TV), Esc sai do modo TV. Nenhuma tecla pula música.
   addEventListener("keydown", e => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest("input,select,dialog,button,a,summary")) return;
     const k = e.key.toLowerCase();
-    if (k === " ") { e.preventDefault(); alterna(); } else if (k === "n") pula(); else if (k === "t") modoTv(!document.body.classList.contains("tv"));
-    else if (k === "f") telaCheia(); else if (k === "escape") modoTv(false);
+    const tv = document.body.classList.contains("tv");
+    if (k === " ") { e.preventDefault(); alterna(); } else if (k === "escape") modoTv(false);
+    else if (tv && k === "f") telaCheia();
+    else if (!tv && /^[a-z0-9]$/.test(k)) $("q").focus(); // começou a digitar: vai para a busca
   });
 
   if (location.protocol === "file:") {
