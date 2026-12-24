@@ -746,7 +746,7 @@ const faz = {
 let novas = new Set(), vistas = null;
 function desenha() {
   const m = E.atual, prox = E.fila[0];
-  document.title = m ? m.cantor + " está cantando | PedrOKE" : "PedrOKE";
+  document.title = m && E.fase !== "erro" && E.fase !== "pronto" ? m.cantor + " está cantando | PedrOKE" : "PedrOKE";
   // barra "agora"
   $("a-cantor").textContent = m ? (E.fase === "anuncio" ? "É a vez de " : E.fase === "pausado" ? "Pausado: " : E.fase === "erro" ? "Não tocou: " : E.fase === "pronto" ? "Vai continuar: " : "Cantando agora: ") + m.cantor : prox ? "Pronto para começar" : "Ninguém cantando ainda";
   $("a-titulo").textContent = m ? m.titulo : prox ? "Primeira música: " + prox.titulo : "Escolha a primeira música";
@@ -771,7 +771,7 @@ function desenhaPalco() {
     el("div", { class: "acoes" }, el("button", { class: "btn", onclick: alterna }, "Começar já")));
   else if (E.fase === "erro") c.replaceChildren(
     el("div", { class: "musica" }, E.erro), el("p", {}, m.titulo + ", pedida por " + m.cantor),
-    E.conta ? el("div", { class: "conta" }, "Próxima música em " + E.conta) : null,
+    E.conta ? el("div", { class: "conta" }, "Próxima música em " + E.conta) : "",
     el("div", { class: "acoes" }, el("button", { class: "btn forte", onclick: pula }, E.fila.length ? "Pular agora" : "Tirar esta música"),
       el("a", { class: "btn", target: "_blank", rel: "noopener", href: "https://www.youtube.com/watch?v=" + m.video, onclick: () => { clearInterval(relogio); document.querySelector("#cena .conta")?.remove(); } }, "Abrir no YouTube")));
   else if (E.fase === "pronto") { const v = m || E.fila[0]; c.replaceChildren(
