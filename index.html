@@ -597,6 +597,7 @@ function alterna() {
 }
 function pula(quem = "computador") {
   registra("pulou", quem);
+  if (E.atual && iniciado) recado((quem === "celular" ? "Um celular pulou a música" : "Música pulada") + ". Para voltar, use o botão no palco.", true);
   if (!E.atual && !E.fila.length) return;
   if (!iniciado) { if (E.atual) { E.atual = null; posicao = 0; } if (E.fila.length) return comeca(); return mudou(); }
   proxima();
@@ -762,7 +763,7 @@ async function recebePedido(d) {
   }
   else if (E.controle && (d.t === "alterna" || d.t === "pula")) {
     if (!iniciado) return responde({ erro: "Aperte Começar no computador primeiro." });
-    if (d.t === "alterna") alterna(); else { pula("celular"); recado("Um celular pulou a música"); }
+    if (d.t === "alterna") alterna(); else pula("celular");
     responde({ ok: true });
   }
 }
