@@ -6,7 +6,7 @@
 <!-- O YouTube exige saber qual site está tocando o vídeo (senão dá erro 153). Não remova esta linha. -->
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#160726">
-<title>Pedroke</title>
+<title>PedrOKE</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎤</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,7 +56,7 @@ input:focus,select:focus{outline:none;border-color:var(--azul)}
 .letreiro{font:400 42px/1 var(--f-letreiro);white-space:nowrap}
 .letreiro b,.letreiro i{font-weight:400;font-style:normal}
 .letreiro b{color:#ffd3e8;text-shadow:0 0 4px var(--rosa),0 0 14px var(--rosa),0 0 34px #ff4fa3aa}
-.letreiro i{color:#d4f3ff;text-shadow:0 0 4px var(--azul),0 0 14px var(--azul),0 0 34px #35c8ffaa}
+.letreiro i{color:#fff3b0;font-size:1.22em;letter-spacing:.02em;margin-left:.03em;text-shadow:0 0 4px var(--amarelo),0 0 14px #ffb300,0 0 34px #ffb300aa}
 
 .aviso{margin:0 20px 12px;padding:12px 16px;border-left:5px solid var(--amarelo);background:var(--painel-2)}
 .aviso code{background:#13051f;padding:1px 6px}
@@ -175,7 +175,11 @@ body.tv .convite .txt{flex:none}
 body.tv .convite small{font-size:clamp(15px,1.1vw,22px);max-width:9em}
 body.tv .qr{height:calc(100% - 24px);width:auto;aspect-ratio:1}
 body.tv .controles{position:fixed;right:18px;top:18px;padding:8px;background:#160726ee;z-index:5;transition:opacity .3s}
-body.tv.parado .controles{opacity:0;pointer-events:none}
+body.tv.parado .controles:not(:hover):not(:focus-within){opacity:0;pointer-events:none}
+/* com o mouse parado, uma camada invisível percebe o movimento por cima do vídeo e traz os controles de volta */
+body.tv.parado .palco::after{content:"";position:absolute;inset:0;z-index:1}
+body:not(.tv) .rot-tv,body:not(.tv) #b-sair-tv{display:none}
+body.tv #b-cheia{width:auto;padding:8px 18px;background:var(--painel-2);border-color:var(--linha);color:var(--texto)}
 body.tv.parado{cursor:none}
 body.tv #recados{left:18px;top:18px;transform:none;width:min(440px,40vw)}
 
@@ -237,7 +241,7 @@ dialog a:not(.btn){color:var(--azul)}
 
 <div class="app">
   <header class="topo">
-    <h1 class="letreiro"><b>Pedro</b><i>ke</i></h1>
+    <h1 class="letreiro" aria-label="Pedroke"><b>Pedr</b><i>OKE</i></h1>
     <div class="patro"><span>Patrocínio</span><img data-logo="pedrinks" alt="pedrinks"><img data-logo="sarpi" alt="sarpi.lab"></div>
     <span class="ligacao" id="ligacao" role="status"></span>
     <button class="btn so-anfitriao" id="b-entrar">Tenho um código</button>
@@ -266,7 +270,8 @@ dialog a:not(.btn){color:var(--azul)}
             <button class="btn" id="b-prox" aria-label="Próxima música"><svg class="i"><use href="#i-prox"/></svg><span class="rot so-anfitriao">Próxima</span></button>
             <button class="btn icone nu so-anfitriao" id="b-mudo" aria-label="Silenciar"><svg class="i"><use href="#i-som"/></svg></button>
             <input class="so-anfitriao" type="range" id="volume" min="0" max="100" aria-label="Volume">
-            <button class="btn icone nu so-anfitriao" id="b-cheia" aria-label="Tela cheia"><svg class="i"><use href="#i-cheia"/></svg></button>
+            <button class="btn icone nu so-anfitriao" id="b-cheia" aria-label="Tela cheia"><svg class="i"><use href="#i-cheia"/></svg><span class="rot-tv" id="cheia-txt">Tela cheia</span></button>
+            <button class="btn so-anfitriao" id="b-sair-tv"><svg class="i"><use href="#i-x"/></svg>Sair do modo TV</button>
           </div>
         </div>
         <div class="patro"><span>Patrocínio</span><img data-logo="pedrinks" alt="pedrinks"><img data-logo="sarpi" alt="sarpi.lab"></div>
@@ -741,7 +746,7 @@ const faz = {
 let novas = new Set(), vistas = null;
 function desenha() {
   const m = E.atual, prox = E.fila[0];
-  document.title = m ? m.cantor + " está cantando | Pedroke" : "Pedroke";
+  document.title = m ? m.cantor + " está cantando | PedrOKE" : "PedrOKE";
   // barra "agora"
   $("a-cantor").textContent = m ? (E.fase === "anuncio" ? "É a vez de " : E.fase === "pausado" ? "Pausado: " : E.fase === "erro" ? "Não tocou: " : E.fase === "pronto" ? "Vai continuar: " : "Cantando agora: ") + m.cantor : prox ? "Pronto para começar" : "Ninguém cantando ainda";
   $("a-titulo").textContent = m ? m.titulo : prox ? "Primeira música: " + prox.titulo : "Escolha a primeira música";
@@ -881,7 +886,7 @@ function mostraConvite(sim) {
 }
 async function convida() {
   const url = linkDaSala();
-  if (navigator.share && matchMedia("(pointer:coarse)").matches) { try { await navigator.share({ title: "Pedroke", text: "Entre na sala e escolha sua música!", url }); } catch (e) {} return; }
+  if (navigator.share && matchMedia("(pointer:coarse)").matches) { try { await navigator.share({ title: "PedrOKE", text: "Entre na sala e escolha sua música!", url }); } catch (e) {} return; }
   try { await navigator.clipboard.writeText(url); recado("Link copiado. Mande no grupo da família."); } catch (e) { prompt("Copie o link da sala:", url); }
 }
 // ---- modo TV e tela cheia ----
@@ -895,8 +900,8 @@ function modoTv(liga) {
   if (liga) pedeCheia(document.documentElement).catch(() => {}); else saiCheia();
 }
 function telaCheia() {
-  if (document.body.classList.contains("tv")) return modoTv(false);
   if (cheia()) return saiCheia();
+  if (document.body.classList.contains("tv")) return pedeCheia(document.documentElement).catch(() => recado("Este navegador não abre tela cheia. No computador, tente a tecla F11.", true));
   pedeCheia($("palco")).catch(() => modoTv(true)); // iPhone não tem tela cheia para páginas: usa o modo TV
 }
 // ---- confete ----
@@ -939,15 +944,20 @@ addEventListener("DOMContentLoaded", () => {
 
   $("volume").oninput = e => { volume = +e.target.value; mudo = false; memoria.grava("volume", volume); aplicaVolume(); };
   $("b-mudo").onclick = () => { mudo = !mudo; aplicaVolume(); };
-  $("b-tv").onclick = () => modoTv(true); $("b-cheia").onclick = telaCheia;
+  $("b-tv").onclick = () => modoTv(true); $("b-sair-tv").onclick = () => modoTv(false); $("b-cheia").onclick = telaCheia;
   $("b-ajustes").onclick = abreAjustes; $("f-ajustes").onsubmit = salvaAjustes; $("b-convidar").onclick = convida;
   $("s-sala").onclick = () => { $("d-ajustes").close(); confirma("Trocar o código da sala?", "Os celulares conectados saem e precisam entrar com o código novo. A fila continua.", "Trocar código", () => { sala = null; falhasSala = 0; celulares.clear(); mostraConvite(false); abreSala(); }); };
   $("b-entrar").onclick = () => { $("e-erro").hidden = true; $("d-entrar").showModal(); };
   $("f-entrar").onsubmit = ev => { ev.preventDefault(); const c = $("e-cod").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (c.length !== 5) { $("e-erro").textContent = "O código tem 5 letras ou números."; $("e-erro").hidden = false; return; } location.search = "?sala=" + c; };
 
-  ["mousemove", "touchstart", "keydown"].forEach(t => addEventListener(t, mexeu, { passive: true }));
-  const mudouCheia = () => { if (!cheia() && document.body.classList.contains("tv")) modoTv(false); };
+  let mx = 0, my = 0; // só conta movimento real: o navegador às vezes repete o evento com o mouse parado
+  addEventListener("mousemove", e => { if (e.screenX !== mx || e.screenY !== my) { mx = e.screenX; my = e.screenY; mexeu(); } }, { passive: true });
+  ["touchstart", "keydown"].forEach(t => addEventListener(t, mexeu, { passive: true }));
+  const mudouCheia = () => {
+    const t = cheia() ? "Sair da tela cheia" : "Tela cheia";
+    $("cheia-txt").textContent = t; $("b-cheia").setAttribute("aria-label", t); mexeu();
+  };
   document.addEventListener("fullscreenchange", mudouCheia); document.addEventListener("webkitfullscreenchange", mudouCheia);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && E.fase === "tocando") acordada(); });
   // Atalhos: espaço toca/pausa, N próxima, T modo TV, F tela cheia, Esc sai do modo TV
