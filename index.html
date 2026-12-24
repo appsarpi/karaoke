@@ -129,6 +129,7 @@ ol,ul{list-style:none;padding:0}
 .item .t{font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .item .s{color:#ff9fcc;font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .item.res .s{color:var(--suave);font-weight:500}
+.item .s.ouvir{color:var(--azul)}
 .item .fim{display:flex}
 .item .fim .btn{width:44px;min-height:44px}
 .item.nova{animation:brilho 1.6s ease-out}
@@ -148,7 +149,7 @@ body.convidado .barra{flex-wrap:wrap;gap:8px 14px}
 body.convidado .painel{background:none}
 body.convidado .busca,body.convidado .rolagem{padding-left:0;padding-right:0;overflow:visible}
 body.convidado .agora{flex-basis:100%}
-body.convidado .depois{display:block;flex:1;min-width:0;color:var(--suave);font-size:16px}
+body.convidado .depois{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1;min-width:0;color:var(--suave);font-size:16px}
 .ligacao{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--suave);font-size:16px}
 .ligacao::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--amarelo)}
 .ligacao.ok::before{background:#4dffa6;box-shadow:0 0 8px #4dffa6}
@@ -289,10 +290,9 @@ dialog a:not(.btn){color:var(--azul)}
           <input type="search" id="q" placeholder="Música ou artista" aria-label="Pesquisar música" autocomplete="off" maxlength="200" enterkeyhint="search">
           <button class="btn forte icone" aria-label="Buscar"><svg class="i"><use href="#i-lupa"/></svg></button>
         </form>
-        <div class="tipos" role="radiogroup" aria-label="Tipo de vídeo">
-          <label><input type="radio" name="tipo" value="karaoke" checked><span>Karaokê</span></label>
-          <label><input type="radio" name="tipo" value="playback"><span>Playback</span></label>
-          <label><input type="radio" name="tipo" value="letra"><span>Com letra</span></label>
+        <div class="tipos" role="radiogroup" aria-label="Cantar ou só ouvir">
+          <label><input type="radio" name="tipo" value="cantar" checked><span>Cantar</span></label>
+          <label><input type="radio" name="tipo" value="ouvir"><span>Só ouvir</span></label>
         </div>
         <button class="btn" id="b-link"><svg class="i"><use href="#i-mais"/></svg>Adicionar música por link</button>
       </div>
@@ -378,10 +378,12 @@ const CONFIG = {
   // Servidores públicos gratuitos que levam os recados entre os celulares e o computador
   servidores: ["wss://broker.hivemq.com:8884/mqtt", "wss://broker.emqx.io:8084/mqtt", "wss://test.mosquitto.org:8081/mqtt"]
 };
+// "cantar" procura karaokê e pergunta quem canta; "ouvir" procura a música normal e só toca.
+// "ordem" recebe o título e devolve a prioridade: menor aparece primeiro.
+const KARAOKE = /karaok|videok/i, OUTRAS = /playback|instrumental|letra|lyric/i;
 const TIPOS = {
-  karaoke:  { extra: "karaokê",               tem: /karaok|videok/i },
-  playback: { extra: "playback instrumental", tem: /playback|instrumental/i },
-  letra:    { extra: "com letra lyrics",      tem: /letra|lyric/i }
+  cantar: { extra: " karaokê", jaTem: /karaok|videok|playback|instrumental/i, filtro: {}, ordem: t => KARAOKE.test(t) ? 0 : OUTRAS.test(t) ? 1 : 2 },
+  ouvir:  { extra: "", jaTem: /^/, filtro: { videoCategoryId: "10" }, ordem: t => KARAOKE.test(t) || /playback|instrumental/i.test(t) ? 1 : 0 }
 };
 
 /* ---------- 2. UTILIDADES ---------- */
@@ -446,9 +448,10 @@ let posicao = 0;           // segundo em que a música parou, para continuar dep
 const op = {
   adiciona(m, dono) {
     const item = { id: sorteia(10), video: texto(m.video, 11), titulo: texto(m.titulo, 140) || "Música sem nome",
-                   canal: texto(m.canal, 80), cantor: texto(m.cantor, 40), dono: texto(dono, 40) };
+                   canal: texto(m.canal, 80), ouvir: m.ouvir === true,
+                   cantor: m.ouvir === true ? "" : texto(m.cantor, 40), dono: texto(dono, 40) };
     if (!/^[\w-]{11}$/.test(item.video)) return { erro: "Esse link não é de um vídeo do YouTube." };
-    if (!item.cantor) return { erro: "Escreva o nome de quem vai cantar." };
+    if (!item.ouvir && !item.cantor) return { erro: "Escreva o nome de quem vai cantar." };
     if (E.fila.length >= CONFIG.maxFila) return { erro: "A fila está cheia. Cantem algumas antes de adicionar mais." };
     const ultima = E.fila[E.fila.length - 1] || E.atual;
     if (ultima && ultima.video === item.video) return { erro: "Essa música já é a última da fila. Escolha outra ou espere entrar mais uma no meio." };
@@ -542,7 +545,8 @@ function terminou() {
   registra("fim", Math.round(t) + "s de " + Math.round(durVista) + "s");
   const d = player.getDuration() || 0, fimDeVerdade = d > 90 && t >= d - 3; // mais de 90 s: não é anúncio
   if (!fimDeVerdade && durVista && durVista - t > 8 && retoma()) return;
-  const c = E.atual.cantor; confete(); proxima(c);
+  const m = E.atual; if (m.ouvir) return proxima("", true); // só ouvindo: sem palmas
+  confete(); proxima(m.cantor);
 }
 function retoma() {
   if (retomadas >= 3) return false;
@@ -562,13 +566,13 @@ const botaoVolta = () => anterior ? el("button", { class: "btn", onclick: volta 
 // Registro curto do que aconteceu, para descobrir problemas (fica só neste navegador)
 function registra(o, detalhe) { const l = memoria.le("registro", []); l.push(new Date().toLocaleTimeString("pt-BR") + "  " + o + (detalhe !== undefined ? ": " + detalhe : "")); memoria.grava("registro", l.slice(-40)); }
 
-function proxima(aplaudido) {
+function proxima(aplaudido, terminada) {
   clearInterval(relogio); paraVideo();
-  if (E.atual) anterior = { item: E.atual, pos: aplaudido || E.fase === "erro" ? 0 : posicao };
+  if (E.atual) anterior = { item: E.atual, pos: aplaudido || terminada || E.fase === "erro" ? 0 : posicao };
   E.atual = E.fila.shift() || null; posicao = 0;
   if (!E.atual) { E.fase = "parado"; mudou(); if (aplaudido) recado("Palmas para " + aplaudido + "!"); return; }
   const pausa = memoria.le("pausa", CONFIG.pausaPadrao);
-  if (!pausa) return toca();
+  if (!pausa || E.atual.ouvir) return toca(); // música para ouvir entra direto, sem anunciar cantor
   E.fase = "anuncio"; E.aplaudido = aplaudido || ""; E.conta = pausa; mudou();
   relogio = setInterval(() => {
     if (--E.conta <= 0) { clearInterval(relogio); toca(); }
@@ -622,7 +626,7 @@ let trava = null;
 async function acordada() { try { if (!trava && navigator.wakeLock) { trava = await navigator.wakeLock.request("screen"); trava.addEventListener("release", () => trava = null); } } catch (e) {} }
 
 /* ---------- 5. YOUTUBE: BUSCA E DADOS DO VÍDEO ---------- */
-const termo = (q, tipo) => TIPOS[tipo].tem.test(q) ? q : q + " " + TIPOS[tipo].extra;
+const termo = (q, tipo) => TIPOS[tipo].jaTem.test(q) ? q : q + TIPOS[tipo].extra;
 const linkBusca = (q, tipo) => "https://www.youtube.com/results?search_query=" + encodeURIComponent(termo(q, tipo));
 function semEntidades(s) { return new DOMParser().parseFromString(String(s).replace(/</g, "&lt;"), "text/html").documentElement.textContent; }
 
@@ -644,16 +648,15 @@ async function api(caminho, params, chave) {
 async function buscaNoYoutube(q, tipo) {
   const chave = memoria.le("chave", "");
   if (!chave) return { semChave: true };
-  const t = termo(q, tipo), k = t.toLowerCase();
+  const t = termo(q, tipo), k = tipo + ":" + t.toLowerCase();
   const guardadas = memoria.le("buscas", []).filter(b => Date.now() - b.em < 3 * 864e5);
   const ja = guardadas.find(b => b.k === k); if (ja) return { lista: ja.lista };
   const j = await api("search", { part: "snippet", type: "video", videoEmbeddable: "true", videoSyndicated: "true",
-    maxResults: CONFIG.resultados, regionCode: "BR", relevanceLanguage: "pt", q: t }, chave);
+    maxResults: CONFIG.resultados, regionCode: "BR", relevanceLanguage: "pt", q: t, ...TIPOS[tipo].filtro }, chave);
   const lista = (j.items || []).filter(i => i.id && i.id.videoId)
     .map(i => ({ video: i.id.videoId, titulo: semEntidades(i.snippet.title), canal: semEntidades(i.snippet.channelTitle) }));
-  // Vídeos que dizem no título ser do tipo escolhido vêm primeiro; o resto mantém a ordem do YouTube.
-  const nota = m => TIPOS[tipo].tem.test(m.titulo) ? 0 : Object.values(TIPOS).some(x => x.tem.test(m.titulo)) ? 1 : 2;
-  lista.sort((a, b) => nota(a) - nota(b));
+  // Reordena pelo tipo escolhido; em caso de empate, mantém a ordem do YouTube.
+  lista.sort((a, b) => TIPOS[tipo].ordem(a.titulo) - TIPOS[tipo].ordem(b.titulo));
   memoria.grava("buscas", [{ k, em: Date.now(), lista }, ...guardadas].slice(0, 40));
   return { lista };
 }
@@ -677,7 +680,7 @@ async function dadosDoVideo(id) {
 let sala = CONVIDADO ? salaDoLink : memoria.le("sala", null), rede = null;
 const linkDaSala = () => location.origin + location.pathname + "?sala=" + sala;
 const instancia = sorteia(12); // identifica esta aba
-const resumo = (m, dono) => m && { id: m.id, video: m.video, titulo: m.titulo, canal: m.canal, cantor: m.cantor, meu: !!dono && m.dono === dono };
+const resumo = (m, dono) => m && { id: m.id, video: m.video, titulo: m.titulo, canal: m.canal, cantor: m.cantor, ouvir: !!m.ouvir, meu: !!dono && m.dono === dono };
 
 class Rede {
   constructor(codigo, canal, aoReceber, aoMudar) {
@@ -755,11 +758,11 @@ async function recebePedido(d) {
   if (d.t === "ping") return d.v === versao ? manda({ t: "pong" }) : mandaEstado(aba);
   if (d.t === "adiciona") {
     const r = op.adiciona(d.m || {}, c.dono); responde(r);
-    if (r.ok) recado(texto(d.m.cantor, 40) + " entrou na fila");
+    if (r.ok) recado((d.m.ouvir === true ? texto(d.m.titulo, 60) : texto(d.m.cantor, 40)) + " entrou na fila");
   }
   else if (d.t === "remove") responde(op.remove(d.id, c.dono));
   else if (d.t === "busca") {
-    try { responde(await buscaNoYoutube(texto(d.q, 200), TIPOS[d.tipo] ? d.tipo : "karaoke")); } catch (e) { responde({ erro: e.message }); }
+    try { responde(await buscaNoYoutube(texto(d.q, 200), TIPOS[d.tipo] ? d.tipo : "cantar")); } catch (e) { responde({ erro: e.message }); }
   }
   else if (E.controle && (d.t === "alterna" || d.t === "pula")) {
     if (!iniciado) return responde({ erro: "Aperte Começar no computador primeiro." });
@@ -833,14 +836,15 @@ const faz = {
 let novas = new Set(), vistas = null;
 function desenha() {
   const m = E.atual, prox = E.fila[0];
-  document.title = m && E.fase !== "erro" && E.fase !== "pronto" ? m.cantor + " está cantando | PedrOKE" : "PedrOKE";
+  document.title = m && E.fase !== "erro" && E.fase !== "pronto" ? (m.ouvir ? m.titulo : m.cantor + " está cantando") + " | PedrOKE" : "PedrOKE";
   // barra "agora"
-  $("a-cantor").textContent = m ? (E.fase === "anuncio" ? "É a vez de " : E.fase === "pausado" ? "Pausado: " : E.fase === "erro" ? "Não tocou: " : E.fase === "pronto" ? "Vai continuar: " : "Cantando agora: ") + m.cantor : prox ? "Pronto para começar" : "Ninguém cantando ainda";
+  const estado = m && { anuncio: "É a vez de", pausado: "Pausado", erro: "Não tocou", pronto: "Vai continuar", tocando: m.ouvir ? "Tocando agora" : "Cantando agora" }[E.fase];
+  $("a-cantor").textContent = !m ? (prox ? "Pronto para começar" : "Ninguém cantando ainda") : m.ouvir ? estado : estado + (E.fase === "anuncio" ? " " : ": ") + m.cantor;
   $("a-titulo").textContent = m ? m.titulo : prox ? "Primeira música: " + prox.titulo : "Escolha a primeira música";
   if (E.fase !== "tocando" && E.fase !== "pausado") $("a-titulo").style.setProperty("--p", "0%");
-  $("depois").replaceChildren(...(prox ? [el("span", {}, "Depois vem"), el("strong", {}, prox.cantor), el("em", {}, prox.titulo)]
+  $("depois").replaceChildren(...(prox ? [el("span", {}, "Depois vem"), el("strong", {}, prox.ouvir ? prox.titulo : prox.cantor), el("em", {}, prox.ouvir ? "Só ouvir" : prox.titulo)]
                                        : [el("span", {}, "Depois vem"), el("strong", {}, "Quem se anima?")]));
-  if (CONVIDADO) $("depois").replaceChildren(prox ? "Depois vem " + prox.cantor : "");
+  if (CONVIDADO) $("depois").replaceChildren(prox ? "Depois vem " + (prox.ouvir ? prox.titulo : prox.cantor) : "");
   const tocando = E.fase === "tocando";
   trocaIcone($("b-play"), tocando ? "pausa" : "play"); $("b-play").setAttribute("aria-label", tocando ? "Pausar" : "Tocar");
   $("b-play").disabled = E.fase === "parado" || E.fase === "erro"; $("b-prox").disabled = !m && !prox;
@@ -857,12 +861,12 @@ function desenhaPalco() {
     el("div", { class: "quem" }, m.cantor), el("div", { class: "musica" }, m.titulo), el("div", { class: "conta" }, "Começa em " + E.conta),
     el("div", { class: "acoes" }, el("button", { class: "btn", onclick: alterna }, "Começar já"), botaoVolta()));
   else if (E.fase === "erro") c.replaceChildren(
-    el("div", { class: "musica" }, E.erro), el("p", {}, m.titulo + ", pedida por " + m.cantor),
+    el("div", { class: "musica" }, E.erro), el("p", {}, m.ouvir ? m.titulo : m.titulo + ", pedida por " + m.cantor),
     E.conta ? el("div", { class: "conta" }, "Próxima música em " + E.conta) : "",
     el("div", { class: "acoes" }, el("button", { class: "btn forte", onclick: pula }, E.fila.length ? "Pular agora" : "Tirar esta música"),
       el("a", { class: "btn", target: "_blank", rel: "noopener", href: "https://www.youtube.com/watch?v=" + m.video, onclick: () => { clearInterval(relogio); document.querySelector("#cena .conta")?.remove(); } }, "Abrir no YouTube")));
   else if (E.fase === "pronto") { const v = m || E.fila[0]; c.replaceChildren(
-    el("p", {}, m ? "Continuar de onde parou" : "Tudo pronto. Quem abre a noite é"), el("div", { class: "quem" }, v.cantor), el("div", { class: "musica" }, v.titulo),
+    el("p", {}, m ? "Continuar de onde parou" : v.ouvir ? "Tudo pronto para tocar" : "Tudo pronto. Quem abre a noite é"), v.ouvir ? "" : el("div", { class: "quem" }, v.cantor), el("div", { class: "musica" }, v.titulo),
     el("div", { class: "acoes" }, el("button", { class: "btn forte", onclick: comeca }, icone("play"), m ? "Continuar" : "Começar"))); }
   else if (!c.querySelector(".chamada") || c.anterior !== anterior) { c.anterior = anterior; c.replaceChildren(
     el("div", { class: "chamada" }, el("span", { class: "pinta" }, "Escolha sua música e solte a voz!")),
@@ -876,11 +880,11 @@ function desenhaFila() {
     !CONVIDADO && n ? el("button", { class: "btn nu", onclick: () => confirma("Limpar a fila inteira?", n === 1 ? "A música que está esperando será removida." : "As " + n + " músicas que estão esperando serão removidas.", "Limpar fila", op.limpa) }, "Limpar fila") : null);
   const corpo = n ? el("ol", {}, ...E.fila.map((m, i) => el("li", { class: "item" + (novas.has(m.id) ? " nova" : "") },
     el("div", { class: "pos" }, String(i + 1)), el("img", { src: capa(m.video), alt: "", loading: "lazy" }),
-    el("div", {}, el("div", { class: "t" }, m.titulo), el("div", { class: "s" }, m.cantor)),
+    el("div", {}, el("div", { class: "t" }, m.titulo), el("div", { class: "s" + (m.ouvir ? " ouvir" : "") }, m.ouvir ? "Só ouvir" : m.cantor)),
     el("div", { class: "fim" },
       !CONVIDADO && i > 0 ? el("button", { class: "btn nu icone", "aria-label": "Subir " + m.titulo, title: "Cantar antes", onclick: () => op.sobe(m.id) }, icone("sobe")) : null,
       !CONVIDADO || m.meu ? el("button", { class: "btn nu icone", "aria-label": "Remover " + m.titulo, title: "Remover", onclick: async () => { const r = await faz.remove(m.id); recado(r.erro || "Música removida", !!r.erro); } }, icone("x")) : null)
-  ))) : el("div", { class: "vazio" }, el("strong", {}, "A fila está vazia"), "Pesquise uma música acima e diga quem vai cantar.");
+  ))) : el("div", { class: "vazio" }, el("strong", {}, "A fila está vazia"), "Pesquise uma música acima, para cantar ou só ouvir.");
   $("fila").replaceChildren(cab, corpo);
 }
 
@@ -888,7 +892,7 @@ function desenhaFila() {
 let buscaAtual = 0;
 async function pesquisar(ev) {
   if (ev) ev.preventDefault();
-  const q = texto($("q").value, 200), tipo = document.querySelector("[name=tipo]:checked").value, cx = $("resultados"), n = ++buscaAtual;
+  const q = texto($("q").value, 200), tipo = tipoAtual(), cx = $("resultados"), n = ++buscaAtual;
   if (!q) { fechaBusca(); return $("q").focus(); }
   if (idDoLink(q)) { abreLink(q); return; }
   if (ev) $("q").blur();
@@ -905,14 +909,22 @@ async function pesquisar(ev) {
     !r.erro && !r.semChave && !lista.length ? el("p", { class: "vazio" }, "Nenhum vídeo encontrado para “" + q + "”.") : "",
     el("ul", {}, ...lista.map(m => el("li", { class: "item res" }, el("img", { src: capa(m.video), alt: "", loading: "lazy" }),
       el("div", {}, el("div", { class: "t" }, m.titulo), el("div", { class: "s" }, m.canal)),
-      el("button", { class: "btn forte icone", "aria-label": "Adicionar " + m.titulo, title: "Adicionar à fila", onclick: () => perguntaCantor(m) }, icone("mais"))))), saida);
+      el("button", { class: "btn forte icone", "aria-label": "Adicionar " + m.titulo, title: "Adicionar à fila", onclick: () => escolheu(m) }, icone("mais"))))), saida);
   document.querySelector(".rolagem").scrollTop = 0;
 }
 const cabBusca = () => el("div", { class: "cab" }, el("h2", {}, "Resultados"), el("button", { class: "btn nu", onclick: fechaBusca }, "Voltar para a fila"));
 function fechaBusca() { buscaAtual++; $("resultados").hidden = true; $("fila").hidden = false; $("q").value = ""; }
 
 // ---- quem vai cantar ----
-let escolhida = null;
+let escolhida = null, adicionando = false;
+const tipoAtual = () => document.querySelector("[name=tipo]:checked").value;
+// Para cantar, pergunta o nome. Para ouvir, entra direto na fila e os resultados ficam abertos para escolher mais.
+async function escolheu(m) {
+  if (tipoAtual() === "cantar") return perguntaCantor(m);
+  if (adicionando) return;
+  adicionando = true; const r = await faz.adiciona({ ...m, ouvir: true }); adicionando = false;
+  recado(r.erro || (r.pos ? "Entrou na fila, na posição " + r.pos : "Tocando agora"), !!r.erro);
+}
 function perguntaCantor(m) {
   escolhida = m; const nomes = memoria.le("nomes", []);
   $("c-musica").textContent = m.titulo; $("c-erro").hidden = true;
@@ -945,7 +957,7 @@ async function confirmaLink(ev) {
   $("l-ok").disabled = false; $("l-ok").textContent = "Continuar";
   if (!$("d-link").open) return;
   if (!d) { $("l-cx-titulo").hidden = false; $("l-titulo").focus(); return erro("Não consegui ler o nome do vídeo. Escreva o nome da música para continuar."); }
-  $("d-link").close(); perguntaCantor(d);
+  $("d-link").close(); escolheu(d);
 }
 // ---- ajustes ----
 function abreAjustes() {
@@ -1014,7 +1026,7 @@ addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-fecha]").forEach(b => b.onclick = () => b.closest("dialog").close());
   const pedeControle = t => pede({ t }).then(r => r.erro && recado(r.erro, true));
   $("b-play").onclick = () => CONVIDADO ? pedeControle("alterna") : alterna();
-  $("b-prox").onclick = () => CONVIDADO ? confirma("Pular esta música?", E.atual ? E.atual.cantor + " ainda está cantando." : "A próxima da fila vai começar.", "Pular", () => pedeControle("pula")) : pula();
+  $("b-prox").onclick = () => CONVIDADO ? confirma("Pular esta música?", E.atual ? (E.atual.ouvir ? E.atual.titulo + " ainda está tocando." : E.atual.cantor + " ainda está cantando.") : "A próxima da fila vai começar.", "Pular", () => pedeControle("pula")) : pula();
   $("controles").addEventListener("click", e => { if (e.detail) document.activeElement.blur(); }); // senão a barra de espaço repetiria o último botão
 
   if (CONVIDADO) {
