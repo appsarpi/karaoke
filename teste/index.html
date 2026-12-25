@@ -278,6 +278,39 @@ body.tv .ranking strong{font-size:clamp(22px,1.9vw,42px)}
 .palco .patro{pointer-events:none}
 @container (max-height:470px){.palco .patro{display:none}.palco .cena:not(.nota){padding-bottom:20px;gap:14px}.cena .quem{font-size:min(12cqw,26cqh)}}
 .palco.discreto-nota .cena.nota .sn-roda{height:clamp(130px,40cqh,460px)}
+/* segundo ato: melhores momentos, em fotos instantâneas */
+.sn-album-t{font:600 clamp(26px,min(11cqh,7.6cqw),130px)/1 var(--f-titulo);color:var(--amarelo);z-index:1}
+.sn-album{display:flex;align-items:center;justify-content:center;gap:2.6cqw;z-index:1}
+.sn-foto{position:relative;background:#fbf7ef;padding:1.1cqw 1.1cqw 0;box-shadow:0 1.4cqh 4cqh #000a;transform:rotate(-4deg)}
+.sn-foto:nth-child(2){transform:rotate(2.5deg) translateY(-1.5cqh)}
+.sn-foto:nth-child(3){transform:rotate(5deg)}
+.sn-quadro{overflow:hidden;background:#222}
+.sn-quadro img{display:block;height:46cqh;width:auto;min-width:18cqw;max-width:27cqw;object-fit:cover;object-position:50% 35%}
+.sn-foto figcaption{color:#2a1a3d;font:600 clamp(13px,min(4.6cqh,2.1cqw),46px)/1.1 var(--f-titulo);padding:1.2cqh 0 1.5cqh;text-align:center}
+.sn-foto:not(:has(figcaption)){padding-bottom:3cqh}
+.sn-adesivo{position:absolute;right:-1.6cqw;top:-3.4cqh;font-size:clamp(24px,11cqh,110px);line-height:1}
+.sn-anima .sn-chegou{animation:sn-cai .6s cubic-bezier(.2,1.5,.4,1) both}
+.sn-anima .sn-chegou .sn-quadro img{animation:sn-perto 7s ease-out both}
+.sn-anima .sn-chegou .sn-quadro::after{content:"";position:absolute;inset:0;background:#fff;animation:sn-clarao .7s ease-out both}
+.sn-anima .sn-chegou .sn-adesivo{animation:sn-pulsa .7s ease-in-out infinite alternate}
+@keyframes sn-cai{from{opacity:0;translate:0 -40cqh;scale:1.5}to{opacity:1;translate:0 0;scale:1}}
+@keyframes sn-perto{from{scale:1}to{scale:1.12}}
+@keyframes sn-clarao{from{opacity:.7}to{opacity:0}}
+
+/* câmera no celular */
+#b-foto{flex-basis:100%}
+.visor{position:relative;background:#000;min-height:200px;display:grid;place-items:center;overflow:hidden}
+.visor video{width:100%;max-height:48dvh;object-fit:contain;display:block}
+.visor video.espelho{transform:scaleX(-1)}
+.visor p{position:absolute;padding:18px;text-align:center}
+.visor.piscou::after{content:"";position:absolute;inset:0;background:#fff;animation:sn-clarao .5s ease-out both}
+.cam-botoes{display:grid;grid-template-columns:auto 1fr;gap:10px}
+.cam-botoes .forte{min-height:60px;font-size:21px}
+#cam-minhas{display:flex;gap:8px;overflow-x:auto}
+#cam-minhas div{position:relative;flex:none}
+#cam-minhas .indo{opacity:.5}
+#cam-minhas img{height:92px;display:block;border-radius:2px}
+#cam-minhas .btn{position:absolute;right:0;top:0;width:44px;min-height:44px;background:#160726cc}
 .linha3{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
 #d-ajustes input[type=range]{width:100%;accent-color:var(--azul);height:34px}
 #d-ajustes details>label{margin-top:10px}
@@ -309,12 +342,14 @@ body.tv .ranking strong{font-size:clamp(22px,1.9vw,42px)}
   <symbol id="i-mudo" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9zm12 .4L16.4 8 19 10.6 21.6 8 23 9.4 20.4 12 23 14.6 21.6 16 19 13.4 16.4 16 15 14.6 17.6 12z"/></symbol>
   <symbol id="i-cheia" viewBox="0 0 24 24"><path d="M3 3h7v3H6v4H3zm11 0h7v7h-3V6h-4zM3 14h3v4h4v3H3zm15 0h3v7h-7v-3h4z"/></symbol>
   <symbol id="i-tv" viewBox="0 0 24 24"><path d="M2 4h20v13H2zm2 2v9h16V6zM7 19h10v2H7z"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M5.6 4 12 10.4 18.4 4 20 5.6 13.6 12l6.4 6.4-1.6 1.6-6.4-6.400L5.6 20 4 18.4 10.4 12 4 5.600z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M5.6 4 12 10.4 18.4 4 20 5.6 13.6 12l6.4 6.4-1.6 1.6-6.4-6.4L5.6 20 4 18.4 10.4 12 4 5.6z"/></symbol>
   <symbol id="i-sobe" viewBox="0 0 24 24"><path d="m12 5 8 9h-5v6H9v-6H4z"/></symbol>
   <symbol id="i-mais" viewBox="0 0 24 24"><path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z"/></symbol>
   <symbol id="i-ajuste" viewBox="0 0 24 24"><path d="M3 6h9V4h4v2h5v3h-5v2h-4V9H3zm0 9h3v-2h4v2h11v3H10v2H6v-2H3z"/></symbol>
-  <symbol id="i-lupa" viewBox="0 0 24 24"><path d="M10 3a7 7 0 1 0 4.2 12.600l5 5 2.1-2.1-5-5A7 7 0 0 0 10 3zm0 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></symbol>
-  <symbol id="i-link" viewBox="0 0 24 24"><path d="M4 6h7v3H6v6h5v3H3V6zm9 0h8v12h-8v-3h5V9h-5zM8 10.500h8v3H8z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M8 4h8l2 3h4v13H2V7h4zm4 4.5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></symbol>
+  <symbol id="i-gira" viewBox="0 0 24 24"><path d="M12 4V1l5 4.5L12 10V7a5 5 0 0 0-5 5H4a8 8 0 0 1 8-8zm0 16v3l-5-4.5L12 14v3a5 5 0 0 0 5-5h3a8 8 0 0 1-8 8z"/></symbol>
+  <symbol id="i-lupa" viewBox="0 0 24 24"><path d="M10 3a7 7 0 1 0 4.2 12.6l5 5 2.1-2.1-5-5A7 7 0 0 0 10 3zm0 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M4 6h7v3H6v6h5v3H3V6zm9 0h8v12h-8v-3h5V9h-5zM8 10.5h8v3H8z"/></symbol>
 </svg>
 
 <div class="app">
@@ -344,6 +379,7 @@ body.tv .ranking strong{font-size:clamp(22px,1.9vw,42px)}
             <div class="titulo"><span class="pinta" id="a-titulo"></span></div>
           </div>
           <div class="depois" id="depois"></div>
+          <button class="btn rosa" id="b-foto" hidden><svg class="i"><use href="#i-camera"/></svg>Fotografar quem está cantando</button>
           <div class="controles" id="controles">
             <button class="btn icone" id="b-play" aria-label="Tocar"><svg class="i"><use href="#i-play"/></svg></button>
             <button class="btn" id="b-prox" aria-label="Próxima música"><svg class="i"><use href="#i-prox"/></svg><span class="rot so-anfitriao">Próxima</span></button>
@@ -417,6 +453,18 @@ body.tv .ranking strong{font-size:clamp(22px,1.9vw,42px)}
   <div class="pe"><button class="btn nu" data-fecha>Cancelar</button><button class="btn rosa" id="k-sim"></button></div>
 </div></dialog>
 
+<!-- Janela: câmera (celular) -->
+<dialog id="d-camera"><div class="corpo">
+  <h2 id="cam-quem"></h2>
+  <div class="visor" id="cam-visor"><video id="cam-video" playsinline muted></video>
+    <p id="cam-falha" hidden>Não consegui abrir a câmera aqui. Permita o uso da câmera no navegador ou use o botão abaixo.</p></div>
+  <div class="cam-botoes"><button type="button" class="btn icone" id="cam-gira" aria-label="Trocar de câmera"><svg class="i"><use href="#i-gira"/></svg></button>
+    <button type="button" class="btn forte" id="cam-foto"><svg class="i"><use href="#i-camera"/></svg>Tirar foto</button></div>
+  <label class="linha"><input type="checkbox" id="cam-auto"> Tirar sozinho a cada 20 segundos</label>
+  <div id="cam-minhas"></div><p id="cam-dica"></p>
+  <div class="pe"><label class="btn nu" for="cam-arquivo">Usar a câmera do celular</label><input type="file" id="cam-arquivo" accept="image/*" capture="environment" hidden><button type="button" class="btn" data-fecha>Fechar</button></div>
+</div></dialog>
+
 <!-- Janela: ajustes -->
 <dialog id="d-ajustes"><form method="dialog" id="f-ajustes">
   <h2>Ajustes</h2>
@@ -436,7 +484,10 @@ body.tv .ranking strong{font-size:clamp(22px,1.9vw,42px)}
     <p>Sem o microfone, a nota é um sorteio de brincadeira. Com ele, contam voz, firmeza e animação captadas no ambiente. O som não é gravado nem enviado.</p>
     <label class="linha"><input type="checkbox" id="sh-anima"> Animações</label>
     <label class="linha"><input type="checkbox" id="sh-som"> Efeitos sonoros</label>
-    <label>Volume dos efeitos <input type="range" id="sh-volume" min="0" max="100"></label>
+    <label class="linha"><input type="checkbox" id="sh-voz"> Voz que anuncia a nota e o comentário</label>
+    <div class="linha3"><label>Voz <select id="sh-vozes"></select></label><button type="button" class="btn" id="sh-ouvir">Ouvir</button></div>
+    <label class="linha"><input type="checkbox" id="sh-fotos"> Fotos dos celulares e “Melhores momentos”</label>
+    <label>Volume dos efeitos e da voz <input type="range" id="sh-volume" min="0" max="100"></label>
     <label>Duração do show <select id="sh-dur"><option value="curta">Curta</option><option value="normal">Normal</option><option value="longa">Longa</option></select></label>
     <label class="linha"><input type="checkbox" id="sh-frases"> Comentários engraçados</label>
     <label class="linha"><input type="checkbox" id="sh-discreto"> Modo discreto: só a nota, rápida e sem barulho</label>
@@ -710,7 +761,7 @@ const botaoVolta = () => anterior ? el("button", { class: "btn", onclick: volta 
 function registra(o, detalhe) { const l = memoria.le("registro", []); l.push(new Date().toLocaleTimeString("pt-BR") + "  " + o + (detalhe !== undefined ? ": " + detalhe : "")); memoria.grava("registro", l.slice(-40)); }
 
 function proxima(aplaudido, terminada) {
-  clearInterval(relogio); paraVideo(); ouvido.para(); paraFesta();
+  clearInterval(relogio); paraVideo(); ouvido.para(); paraFesta(); album.limpa();
   if (E.atual) anterior = { item: E.atual, pos: aplaudido || terminada || E.fase === "erro" ? 0 : posicao };
   E.atual = E.fila.shift() || null; posicao = 0;
   if (!E.atual) { E.fase = "parado"; mudou(); if (aplaudido) recado("Palmas para " + aplaudido + "!"); return; }
@@ -822,6 +873,8 @@ async function dadosDoVideo(id) {
    Cada recado vai por todos eles ao mesmo tempo: basta um funcionar.
    Como são públicos, tudo vai criptografado com uma chave derivada do código da sala. */
 let sala = CONVIDADO ? salaDoLink : memoria.le("sala", null), rede = null;
+// A versão de teste nunca usa o mesmo código da principal, para uma não derrubar a outra
+if (TESTE && !CONVIDADO) try { if (JSON.parse(localStorage.getItem("karaoke.sala")) === sala) sala = null; } catch (e) {}
 const linkDaSala = () => location.origin + location.pathname + "?sala=" + sala;
 const instancia = sorteia(12); // identifica esta aba
 const resumo = (m, dono) => m && { id: m.id, video: m.video, titulo: m.titulo, canal: m.canal, cantor: m.cantor, ouvir: !!m.ouvir, meu: !!dono && m.dono === dono };
@@ -905,6 +958,8 @@ async function recebePedido(d) {
     if (r.ok) recado((d.m.ouvir === true ? texto(d.m.titulo, 60) : texto(d.m.cantor, 40)) + " entrou na fila");
   }
   else if (d.t === "remove") responde(op.remove(d.id, c.dono));
+  else if (d.t === "foto") { let r; try { r = await chegouFoto(d, c.dono); } catch (e) { r = { erro: "A foto não pôde ser lida." }; } responde(r); }
+  else if (d.t === "apagafoto") responde(apagaFoto(d.f, c.dono));
   else if (d.t === "busca") {
     try { responde(await buscaNoYoutube(texto(d.q, 200), TIPOS[d.tipo] ? d.tipo : "cantar")); } catch (e) { responde({ erro: e.message }); }
   }
@@ -916,7 +971,7 @@ async function recebePedido(d) {
 }
 function mandaEstado(aba) {
   const c = celulares.get(aba); if (!c || !rede) return;
-  rede.envia("c/" + aba, { t: "estado", v: versao, atual: resumo(E.atual, c.dono), fila: E.fila.map(m => resumo(m, c.dono)), fase: E.fase, placar: E.fase === "nota" ? E.placar : null, ranking: E.ranking || [], controle: E.controle });
+  rede.envia("c/" + aba, { t: "estado", v: versao, atual: resumo(E.atual, c.dono), fila: E.fila.map(m => resumo(m, c.dono)), fase: E.fase, placar: E.fase === "nota" ? E.placar : null, ranking: E.ranking || [], fotos: show.liga && show.fotos && !!cofre.minha, pk: cofre.minha, controle: E.controle });
 }
 function avisaCelulares() { versao = Math.max(versao + 1, Date.now()); celulares.forEach((c, aba) => mandaEstado(aba)); }
 function contaCelulares() {
@@ -936,7 +991,7 @@ function entraNaSala() {
     ultimoSinal = Date.now();
     if (d.t === "quem") fala({ t: "oi", eu });
     else if (d.t === "estado") {
-      if (d.v >= versaoVista) { versaoVista = d.v; Object.assign(E, { atual: d.atual, fila: d.fila, fase: d.fase, placar: d.placar, ranking: d.ranking, controle: d.controle }); }
+      if (d.v >= versaoVista) { versaoVista = d.v; Object.assign(E, { atual: d.atual, fila: d.fila, fase: d.fase, placar: d.placar, ranking: d.ranking, fotos: d.fotos, pk: d.pk, controle: d.controle }); }
       conectado = true; situacao("ok", "Sala " + sala); $("aviso").hidden = true; desenha();
     }
     else if (d.t === "resp" && pedidos.has(d.n)) { pedidos.get(d.n)(d); pedidos.delete(d.n); }
@@ -960,11 +1015,11 @@ function caiu(msg) {
   $("aviso").textContent = msg + " Tentando de novo sozinho."; $("aviso").hidden = false;
   pedidos.forEach(f => f({ erro: "A conexão com a sala caiu. Tente de novo." })); pedidos.clear(); desenha();
 }
-function pede(msg) {
+function pede(msg, prazo = 15000) {
   return new Promise(ok => {
     if (!conectado) return ok({ erro: "Você está sem conexão com a sala. Espere voltar e tente de novo." });
     const n = ++nPedido; pedidos.set(n, ok); fala({ ...msg, n });
-    setTimeout(() => { if (pedidos.delete(n)) ok({ erro: "O computador da TV não respondeu. Tente de novo." }); }, 15000);
+    setTimeout(() => { if (pedidos.delete(n)) ok({ erro: "O computador da TV não respondeu. Tente de novo." }); }, prazo);
   });
 }
 function situacao(classe, txt) { $("ligacao").className = "ligacao " + classe; $("ligacao").textContent = txt; }
@@ -993,6 +1048,7 @@ function desenha() {
   const tocando = E.fase === "tocando";
   trocaIcone($("b-play"), tocando ? "pausa" : "play"); $("b-play").setAttribute("aria-label", tocando ? "Pausar" : "Tocar");
   $("b-play").disabled = E.fase === "parado" || E.fase === "erro"; $("b-prox").disabled = !m && !prox;
+  $("b-foto").hidden = !(CONVIDADO && conectado && podeFotografar()); if (CONVIDADO && $("d-camera").open) camera.mostra();
   $("controles").hidden = CONVIDADO && !(E.controle && conectado);
   desenhaFila(); desenhaRanking();
   if (!CONVIDADO) desenhaPalco();
@@ -1113,7 +1169,7 @@ function abreAjustes() {
 }
 async function salvaAjustes(ev) {
   ev.preventDefault();
-  memoria.grava("pausa", +$("s-pausa").value); E.controle = $("s-controle").checked; memoria.grava("controle", E.controle); avisaCelulares(); await salvaAjustesDoShow();
+  memoria.grava("pausa", +$("s-pausa").value); E.controle = $("s-controle").checked; memoria.grava("controle", E.controle); avisaCelulares(); await salvaAjustesDoShow(); avisaCelulares();
   const chave = $("s-chave").value.trim(), t = $("s-teste");
   if (chave && chave !== memoria.le("chave", "")) {
     t.hidden = false; t.className = ""; t.textContent = "Testando a chave";
@@ -1152,7 +1208,7 @@ function telaCheia() {
 }
 /* ---------- 8. SHOW DE PONTUAÇÃO ----------
    Partes: preferências · microfone e nota · recordes · sons · efeitos na tela · roteiro do show */
-const show = Object.assign({ liga: true, mic: false, anima: true, som: true, volume: 70, dur: "normal", frases: true, discreto: false }, memoria.le("show", {}));
+const show = Object.assign({ liga: true, mic: false, anima: true, som: true, volume: 70, dur: "normal", frases: true, discreto: false, voz: true, vozNome: "", fotos: true }, memoria.le("show", {}));
 const poucoMovimento = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 
 // Mude aqui os textos, as cores e os limites de cada classificação
@@ -1271,7 +1327,7 @@ const som = {
   // Cada show usa uma mesa de som nova. Ao trocar, a antiga some suavemente: nada fica cortado nem sobreposto.
   abre() { this.fecha(); if (!this.ctx || !show.som || show.discreto || mudo) return false;
     const g = this.mesa = this.ctx.createGain(), k = this.ctx.createDynamicsCompressor(); g.gain.value = show.volume / 100 * .9; g.connect(k); k.connect(this.ctx.destination); return true; },
-  fecha() { const g = this.mesa; this.mesa = null; if (!g) return; const t = this.ctx.currentTime; g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + .25); setTimeout(() => g.disconnect(), 400); },
+  fecha() { const g = this.mesa; this.mesa = null; if (!g) return; const t = this.ctx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + .25); setTimeout(() => g.disconnect(), 400); },
   nota(t, f, dur, vol, tipo = "triangle", ateF) {
     if (!this.mesa) return; t += this.ctx.currentTime + .02; const o = this.ctx.createOscillator(), g = this.ctx.createGain();
     o.type = tipo; o.frequency.setValueAtTime(f, t); if (ateF) o.frequency.exponentialRampToValueAtTime(ateF, t + dur);
@@ -1283,6 +1339,8 @@ const som = {
     o.buffer = this.ruido; o.loop = true; f.type = tipo; f.frequency.value = freq; f.Q.value = q;
     g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(f); f.connect(g); g.connect(this.mesa); o.start(t, Math.random()); o.stop(t + dur + .02);
   },
+  abaixa(f) { const g = this.mesa; if (g) g.gain.setTargetAtTime(show.volume / 100 * .9 * f, this.ctx.currentTime, .12); },
+  clique(t) { this.chiado(t, .035, .5, 3800, 1); this.chiado(t + .07, .05, .4, 2300, 1); this.nota(t + .16, 1568, .25, .07, "sine"); },
   suspense(t, dur) { // rufar de tambores crescendo sobre um grave
     for (let x = 0; x < dur; x += .055) { const v = .1 + .32 * x / dur; this.chiado(t + x, .09, v, 210, .8); this.nota(t + x, 92, .07, v * .5, "sine"); }
     this.nota(t, 55, dur, .16, "sawtooth", 82); this.nota(t, 58, dur, .1, "sawtooth", 87);
@@ -1344,6 +1402,134 @@ function festaDo(n, dur) {
   }, dur);
 }
 
+/* ---- voz do apresentador: usa as vozes em português instaladas no navegador ---- */
+const voz = {
+  atual: null, falando: false,
+  lista() { return "speechSynthesis" in window ? speechSynthesis.getVoices().filter(v => /^pt/i.test(v.lang)) : []; },
+  // A escolhida nos ajustes; senão, a mais natural do Brasil. Se ela falhar (sem internet), tenta uma instalada no computador.
+  melhor(soLocal) {
+    const l = this.lista().filter(v => !soLocal || v.localService), nota = v => (/br/i.test(v.lang) ? 4 : 0) + (/natural|google/i.test(v.name) ? 2 : 0) + (v.localService ? 1 : 0);
+    return (!soLocal && l.find(v => v.voiceURI === show.vozNome)) || l.sort((a, b) => nota(b) - nota(a))[0] || null;
+  },
+  fala(txt, soLocal) {
+    if (!show.voz || show.discreto || mudo || !("speechSynthesis" in window)) return;
+    const v = this.melhor(soLocal), u = new SpeechSynthesisUtterance(txt.replace(/\p{Extended_Pictographic}|\uFE0F/gu, "").trim());
+    speechSynthesis.cancel(); u.lang = v ? v.lang : "pt-BR"; if (v) u.voice = v; u.rate = 1.03; u.pitch = 1.08; u.volume = show.volume / 100;
+    const acaba = () => { if (this.atual === u) { this.falando = false; som.abaixa(1); } };
+    u.onend = acaba; u.onerror = e => { if (this.atual !== u) return; acaba(); if (!soLocal && !/cancel|interrupt/.test(e.error)) { registra("voz", e.error); if (this.melhor(true)) this.fala(txt, true); } };
+    this.atual = u; this.falando = true; som.abaixa(.3); // os efeitos baixam enquanto ela fala
+    setTimeout(() => { if (this.atual === u && this.falando && !speechSynthesis.speaking) acaba(); }, 3000); // navegador sem voz não segura o show
+    speechSynthesis.speak(u);
+  },
+  cala() { this.atual = null; this.falando = false; if ("speechSynthesis" in window) speechSynthesis.cancel(); }
+};
+// Passa para a próxima parte só depois que a voz terminar (espera no máximo mais 9 segundos)
+function depoisDaVoz(f, limite = 9) { if (voz.falando && limite > 0) agenda(.3, () => depoisDaVoz(f, limite - .3)); else f(); }
+
+/* ---- fotos dos celulares: ficam só na memória desta página e somem quando o show acaba ---- */
+// Cada celular combina com o computador uma chave própria (ECDH), que não passa pela internet nem depende do código da sala.
+const deB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const paraB64 = b => { let s = ""; const u = new Uint8Array(b); for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(s); };
+const CURVA = { name: "ECDH", namedCurve: "P-256" };
+const cofre = {
+  par: null, minha: null,
+  async abre() { if (this.par) return; const p = await crypto.subtle.generateKey(CURVA, false, ["deriveKey"]); this.minha = paraB64(await crypto.subtle.exportKey("raw", p.publicKey)); this.par = p; },
+  async chave(outra) { const pub = await crypto.subtle.importKey("raw", deB64(outra), CURVA, false, []); return crypto.subtle.deriveKey({ name: "ECDH", public: pub }, this.par.privateKey, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]); }
+};
+const album = { id: null, lista: [], fechado: false,
+  limpa() { this.lista.forEach(f => URL.revokeObjectURL(f.url)); this.lista = []; this.id = null; this.fechado = false; } };
+const MAX_FOTOS = 18, MAX_POR_CELULAR = 8;
+const podeFotografar = () => !!(E.fotos && E.atual && !E.atual.ouvir && (E.fase === "tocando" || E.fase === "pausado"));
+
+async function chegouFoto(d, dono) { // no computador
+  const m = E.atual;
+  if (!show.liga || !show.fotos) return { erro: "As fotos estão desligadas no computador." };
+  const naHora = E.fase === "tocando" || E.fase === "pausado" || (E.fase === "nota" && !album.fechado);
+  if (!m || m.ouvir || m.id !== d.id || !naHora) return { erro: "Essa música já acabou." };
+  if (album.id !== m.id) { album.limpa(); album.id = m.id; }
+  if (album.lista.filter(f => f.dono === dono).length >= MAX_POR_CELULAR || album.lista.length >= MAX_FOTOS) return { erro: "Já temos fotos bastantes desta música." };
+  if (typeof d.dados !== "string" || d.dados.length > 420000) return { erro: "A foto ficou grande demais." };
+  const claro = await crypto.subtle.decrypt({ name: "AES-GCM", iv: deB64(d.iv) }, await cofre.chave(d.pk), deB64(d.dados)), b = new Uint8Array(claro);
+  if (b[0] !== 0xff || b[1] !== 0xd8) return { erro: "A foto não pôde ser lida." };
+  const blob = new Blob([b], { type: "image/jpeg" }), img = await createImageBitmap(blob);
+  // nitidez: para preferir as fotos que não saíram tremidas
+  const k = document.createElement("canvas"); k.width = k.height = 96; const g = k.getContext("2d"); g.drawImage(img, 0, 0, 96, 96); img.close();
+  const p = g.getImageData(0, 0, 96, 96).data; let s = 0; for (let i = 4; i < p.length - 388; i += 4) s += Math.abs(p[i + 1] - p[i + 5]) + Math.abs(p[i + 1] - p[i + 385]);
+  if (album.id !== m.id || album.fechado) return { erro: "Essa música já acabou." };
+  album.lista.push({ f: texto(d.f, 12), dono, url: URL.createObjectURL(blob), nitida: s, em: Date.now() });
+  return { ok: true };
+}
+function apagaFoto(f, dono) { const i = album.lista.findIndex(x => x.f === f && x.dono === dono); if (i < 0) return { erro: "Essa foto já saiu." }; URL.revokeObjectURL(album.lista[i].url); album.lista.splice(i, 1); return { ok: true }; }
+// Até 3 fotos: divide a música em começo, meio e fim e pega a mais nítida de cada parte
+function melhoresFotos() {
+  album.fechado = true; const l = album.lista, n = Math.min(3, l.length), r = [];
+  for (let i = 0; i < n; i++) r.push(l.slice(Math.floor(i * l.length / n), Math.floor((i + 1) * l.length / n)).reduce((a, b) => b.nitida > a.nitida ? b : a));
+  return r.map(x => x.url);
+}
+const LEGENDAS = ["Pose de estrela", "Refrão com emoção", "Capa do próximo disco", "Energia lá em cima", "Sentiu a música", "Olha o talento", "Nasceu para o palco", "Momento histórico"];
+function mostraFotos(cantor, nota, n, urls, anima, toca, k) {
+  const c = $("cena"), legendas = [...LEGENDAS].sort(() => Math.random() - .5), adesivos = ["⭐", "❤️", "🎤", "✨", "🎶", "🔥"].sort(() => Math.random() - .5);
+  paraFesta(); c.className = "cena nota sn-fotos sn-" + n.id + (anima ? " sn-anima" : "");
+  const fotos = urls.map((u, i) => el("figure", { class: "sn-foto" + (anima ? " sn-espera" : "") }, el("div", { class: "sn-quadro" }, el("img", { src: u, alt: "Foto de " + cantor + " cantando" })),
+    show.frases ? el("figcaption", {}, legendas[i]) : "", el("span", { class: "sn-adesivo" }, adesivos[i])));
+  c.replaceChildren(el("div", { class: "sn-album-t" }, "MELHORES MOMENTOS"), el("div", { class: "sn-album" }, ...fotos), el("p", { class: "sn-frase" }, cantor + " fez " + nota + (nota === 1 ? " ponto" : " pontos")),
+    el("button", { class: "btn sn-sai", onclick: fechaNota }, "Continuar"));
+  voz.fala("E agora, os melhores momentos de " + cantor + "!");
+  if (anima) desenhaFesta((poe, W, H) => cadencia(.4, () => solte(poe, W, H, ["📸", "⭐", "❤️", ...n.emojis], true)), 8 * k + 2);
+  fotos.forEach((f, i) => agenda(anima ? .5 + i * 1.1 * k : 0, () => { f.classList.remove("sn-espera"); f.classList.add("sn-chegou"); if (toca) som.clique(0); }));
+  agenda(Math.max(6, 7.5 * k), () => depoisDaVoz(fechaNota));
+}
+
+/* ---- câmera, no celular ---- */
+const camera = {
+  fluxo: null, lado: "environment", minhas: [], de: null, ultima: 0, enviando: 0, abriu: 0,
+  async abre() {
+    $("d-camera").showModal(); this.abriu = Date.now(); this.mostra(); await this.liga();
+    clearInterval(this.timer); this.timer = setInterval(() => this.automatica(), 1000);
+  },
+  async liga() {
+    this.desliga(); $("cam-falha").hidden = true;
+    try {
+      const f = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: this.lado, width: { ideal: 1280 }, height: { ideal: 960 } } });
+      if (!$("d-camera").open) return f.getTracks().forEach(t => t.stop());
+      this.fluxo = f; $("cam-video").srcObject = f; $("cam-video").classList.toggle("espelho", this.lado === "user"); await $("cam-video").play().catch(() => {});
+    } catch (e) { $("cam-falha").hidden = false; }
+    this.mostra();
+  },
+  desliga() { if (this.fluxo) this.fluxo.getTracks().forEach(t => t.stop()); this.fluxo = null; $("cam-video").srcObject = null; },
+  fecha() { clearInterval(this.timer); this.desliga(); this.minhas.forEach(f => URL.revokeObjectURL(f.url)); this.minhas = []; this.de = null; $("cam-auto").checked = false; },
+  mostra() {
+    const m = E.atual, pode = podeFotografar();
+    if (m && this.de !== m.id && pode) { this.minhas.forEach(f => URL.revokeObjectURL(f.url)); this.minhas = []; this.de = m.id; this.abriu = Date.now(); }
+    $("cam-quem").textContent = pode ? "Cantando agora: " + m.cantor : "Espere alguém começar a cantar";
+    $("cam-foto").disabled = !pode || !this.fluxo || this.enviando > 1; $("cam-arquivo").disabled = !pode;
+    $("cam-minhas").replaceChildren(...this.minhas.map(f => el("div", { class: f.ok ? "" : "indo" }, el("img", { src: f.url, alt: "Foto enviada" }),
+      f.ok ? el("button", { class: "btn icone", "aria-label": "Apagar esta foto", onclick: () => this.apaga(f) }, icone("x")) : null)));
+    $("cam-dica").textContent = this.minhas.length ? "Toque no X para apagar uma foto. As melhores aparecem na TV junto com a nota." : "As melhores fotos aparecem na TV junto com a nota.";
+  },
+  automatica() {
+    if (!$("d-camera").open) return; this.mostra();
+    if (!$("cam-auto").checked || !podeFotografar() || E.fase !== "tocando" || !this.fluxo || this.minhas.length >= 6) return;
+    if (Date.now() - this.abriu > 6000 && Date.now() - this.ultima > 20000) this.tira();
+  },
+  tira() { const v = $("cam-video"); if (!v.videoWidth) return; this.ultima = Date.now(); $("cam-visor").classList.remove("piscou"); void $("cam-visor").offsetWidth; $("cam-visor").classList.add("piscou"); this.manda(v, v.videoWidth, v.videoHeight); },
+  async doArquivo(a) { if (!a) return; try { const i = await createImageBitmap(a, { imageOrientation: "from-image" }); await this.manda(i, i.width, i.height); i.close(); } catch (e) { recado("Não consegui ler essa foto.", true); } },
+  async manda(fonte, w, h) {
+    if (!podeFotografar()) return; if (this.minhas.length >= MAX_POR_CELULAR) return recado("Você já mandou " + MAX_POR_CELULAR + " fotos desta música.", true);
+    const k = Math.min(1, 960 / Math.max(w, h)), c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k); c.getContext("2d").drawImage(fonte, 0, 0, c.width, c.height);
+    const jpg = q => new Promise(ok => c.toBlob(ok, "image/jpeg", q)); let b = await jpg(.74); if (b.size > 180000) b = await jpg(.5); // a foto refeita aqui não leva localização nem outros dados
+    const f = { f: sorteia(12), url: URL.createObjectURL(b), ok: false }, id = E.atual && E.atual.id; this.minhas.push(f); this.enviando++; this.mostra();
+    let r; try {
+      await cofre.abre(); const iv = crypto.getRandomValues(new Uint8Array(12)), dados = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await cofre.chave(E.pk), await b.arrayBuffer());
+      r = await pede({ t: "foto", id, f: f.f, pk: cofre.minha, iv: paraB64(iv), dados: paraB64(dados) }, 30000);
+    } catch (e) { r = { erro: "Não consegui enviar a foto." }; }
+    this.enviando--; if (r.erro) { this.minhas = this.minhas.filter(x => x !== f); URL.revokeObjectURL(f.url); recado(r.erro, true); } else f.ok = true; this.mostra();
+  },
+  async apaga(f) { const r = await pede({ t: "apagafoto", f: f.f }); if (r.erro) return recado(r.erro, true); this.minhas = this.minhas.filter(x => x !== f); URL.revokeObjectURL(f.url); this.mostra(); }
+};
+// Fotos de mentira, desenhadas aqui, para a demonstração
+function fotosDeExemplo() { return [["#ff4fa3", "#a857ff", "🎤"], ["#35c8ff", "#30154f", "🕺"], ["#ffdb3a", "#ff4fa3", "🎶"]].map(([a, b, e], i) => { const c = document.createElement("canvas"); c.width = i === 1 ? 640 : 480; c.height = i === 1 ? 480 : 640; const g = c.getContext("2d"), d = g.createLinearGradient(0, 0, c.width, c.height); d.addColorStop(0, a); d.addColorStop(1, b); g.fillStyle = d; g.fillRect(0, 0, c.width, c.height); g.font = "230px serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(e, c.width / 2, c.height / 2); return c.toDataURL("image/jpeg", .8); }); }
+
 /* ---- roteiro do show ---- */
 let roteiro = [], aposNota = null;
 const agenda = (s, f) => roteiro.push(setTimeout(f, s * 1000));
@@ -1351,9 +1537,9 @@ function mostraNota(m) {
   const nota = calculaNota(ouvido.para()), notas = leNotas(), extras = momentos(m.cantor, nota, notas);
   notas.push({ cantor: m.cantor, titulo: m.titulo, video: m.video, nota, em: Date.now(), divertida: extras.some(x => x.includes("divertida")) }); memoria.grava("notas", notas.slice(-400));
   registra("nota", m.cantor + " " + nota); clearInterval(relogio); paraVideo();
-  apresenta(m.cantor, nota, extras, () => proxima(m.cantor));
+  apresenta(m.cantor, nota, extras, () => { album.limpa(); proxima(m.cantor); }, () => album.id === m.id ? melhoresFotos() : []);
 }
-function apresenta(cantor, nota, extras, depois) {
+function apresenta(cantor, nota, extras, depois, fotos = () => []) {
   roteiro.forEach(clearTimeout); roteiro = []; paraFesta(); aposNota = depois; E.placar = null; E.fase = "nota"; mudou();
   const n = nivelDe(nota), anima = show.anima && !show.discreto && !poucoMovimento(), k = { curta: .65, normal: 1, longa: 1.45 }[show.dur] || 1;
   const c = $("cena"), num = el("div", { class: "sn-num" }, "0"), titulo = el("div", { class: "sn-titulo" }), frase = el("p", { class: "sn-frase" }), medalhas = el("div", { class: "sn-medalhas" });
@@ -1361,14 +1547,15 @@ function apresenta(cantor, nota, extras, depois) {
   const arcos = ["", "cheio"].map(cl => { const a = document.createElementNS(ns, "circle"); a.setAttribute("class", cl); a.setAttribute("cx", 50); a.setAttribute("cy", 50); a.setAttribute("r", 46); a.setAttribute("pathLength", 100); svg.append(a); return a; }); roda.prepend(svg);
   const poe = v => { num.textContent = Math.round(v); arcos[1].style.strokeDashoffset = 100 - v; };
   c.className = "cena nota sn-" + n.id + (anima ? " sn-anima" : ""); c.style.setProperty("--cor", "#a857ff");
+  const comentario = show.frases && !show.discreto ? escolhe(n.frases) : "";
   const revela = () => {
     poe(nota); c.style.setProperty("--cor", n.cor); c.classList.add("sn-fim"); titulo.textContent = n.emoji + " " + n.titulo;
-    if (show.frases && !show.discreto) frase.textContent = escolhe(n.frases);
+    frase.textContent = comentario;
     E.placar = { valor: nota, titulo: n.titulo }; desenha(); avisaCelulares();
   };
   const quem = el("div", { class: "sn-quem" }, cantor), sair = el("button", { class: "btn sn-sai", onclick: fechaNota }, "Continuar");
   $("palco").classList.toggle("discreto-nota", show.discreto);
-  if (show.discreto) { c.replaceChildren(quem, roda, titulo, medalhas, sair); revela(); extras.forEach(x => medalhas.append(el("span", {}, x))); return agenda(5 * k, fechaNota); }
+  if (show.discreto) { c.replaceChildren(quem, roda, titulo, medalhas, sair); revela(); extras.forEach(x => medalhas.append(el("span", {}, x))); return agenda(5 * k, () => { const l = fotos(); if (l.length) mostraFotos(cantor, nota, n, l, false, false, k); else fechaNota(); }); }
 
   // 1. suspense  2. contagem  3. revelação  4. medalhas  5. sai sozinho
   const T1 = 2.6 * k, T2 = T1 + 3.4 * k, ficar = Math.max(4.6, 5.6 * k) + extras.length * 1.1, chamada = el("div", { class: "sn-chamada" }, "VAMOS DESCOBRIR SUA NOTA!");
@@ -1390,22 +1577,25 @@ function apresenta(cantor, nota, extras, depois) {
     else { som.suspense(0, .8); som.boing(.85); som.derrota(1.5); som.risadas(3.5, 2); }
   });
   extras.forEach((x, i) => agenda(T2 + 2.2 + i * 1.3, () => { medalhas.append(el("span", {}, x)); if (toca) som.recorde(0); }));
-  agenda(T2 + ficar, fechaNota);
+  // A voz entra logo depois da pancada da revelação
+  agenda(T2 + 1, () => voz.fala(cantor + "! " + nota + (nota === 1 ? " ponto! " : " pontos! ") + n.titulo.charAt(0) + n.titulo.slice(1).toLowerCase() + " " + comentario + " " + extras.join(" ")));
+  agenda(T2 + ficar, () => depoisDaVoz(() => { const l = fotos(); if (l.length) mostraFotos(cantor, nota, n, l, anima, toca, k); else fechaNota(); }));
 }
 function fechaNota() {
   if (E.fase !== "nota") return;
-  roteiro.forEach(clearTimeout); roteiro = []; som.fecha(); paraFesta();
+  roteiro.forEach(clearTimeout); roteiro = []; som.fecha(); voz.cala(); paraFesta();
   const f = aposNota; aposNota = null; const c = $("cena"); c.className = "cena"; c.replaceChildren(); if (f) f(); E.placar = null;
 }
 
 /* ---- ajustes do show ---- */
-const OPCOES = { liga: "sh-liga", mic: "sh-mic", anima: "sh-anima", som: "sh-som", frases: "sh-frases", discreto: "sh-discreto" };
+const OPCOES = { liga: "sh-liga", mic: "sh-mic", anima: "sh-anima", som: "sh-som", frases: "sh-frases", discreto: "sh-discreto", voz: "sh-voz", fotos: "sh-fotos" };
 function mostraAjustesDoShow() {
   for (const k in OPCOES) $(OPCOES[k]).checked = show[k];
+  const vozes = voz.lista(); $("sh-vozes").replaceChildren(el("option", { value: "" }, vozes.length ? "Automática" : "Nenhuma voz em português neste navegador"), ...vozes.map(v => el("option", { value: v.voiceURI }, v.name.replace(/^Microsoft /, "") + (v.localService ? "" : " (pela internet)")))); $("sh-vozes").value = vozes.some(v => v.voiceURI === show.vozNome) ? show.vozNome : "";
   $("sh-volume").value = show.volume; $("sh-dur").value = show.dur;
   if (!$("sh-nivel").options.length) $("sh-nivel").append(...NIVEIS.map(n => el("option", { value: n.id }, n.emoji + " " + n.titulo)));
 }
-function leAjustesDoShow() { for (const k in OPCOES) show[k] = $(OPCOES[k]).checked; show.volume = +$("sh-volume").value; show.dur = $("sh-dur").value; memoria.grava("show", show); }
+function leAjustesDoShow() { for (const k in OPCOES) show[k] = $(OPCOES[k]).checked; show.volume = +$("sh-volume").value; show.dur = $("sh-dur").value; show.vozNome = $("sh-vozes").value; memoria.grava("show", show); }
 async function salvaAjustesDoShow() {
   const antes = show.mic; som.acorda(); leAjustesDoShow();
   if (show.mic && !antes) try { (await navigator.mediaDevices.getUserMedia({ audio: true })).getTracks().forEach(t => t.stop()); }
@@ -1417,7 +1607,7 @@ function demonstra() {
   const i = NIVEIS.findIndex(n => n.id === $("sh-nivel").value), teto = i ? NIVEIS[i - 1].min - 1 : 100;
   // Não mexe na fila nem salva a nota
   E.atual = { id: "demo", video: "", titulo: "Demonstração", cantor: "Você", canal: "" };
-  apresenta("Você", Math.round(sai(NIVEIS[i].min, teto)), i < 2 ? ["🥇 Novo recorde pessoal!"] : [], () => { E.atual = null; E.fase = "parado"; if (iniciado && E.fila.length) proxima(); else mudou(); });
+  apresenta("Você", Math.round(sai(NIVEIS[i].min, teto)), i < 2 ? ["🥇 Novo recorde pessoal!"] : [], () => { E.atual = null; E.fase = "parado"; if (iniciado && E.fila.length) proxima(); else mudou(); }, () => show.fotos ? fotosDeExemplo() : []);
 }
 
 /* ---------- 9. INÍCIO ---------- */
@@ -1433,6 +1623,12 @@ addEventListener("DOMContentLoaded", () => {
   $("b-prox").onclick = () => CONVIDADO ? confirma("Pular esta música?", E.atual ? (E.atual.ouvir ? E.atual.titulo + " ainda está tocando." : E.atual.cantor + " ainda está cantando.") : "A próxima da fila vai começar.", "Pular", () => pedeControle("pula")) : pula();
   $("controles").addEventListener("click", e => { if (e.detail) document.activeElement.blur(); }); // senão a barra de espaço repetiria o último botão
 
+  $("b-foto").onclick = () => camera.abre(); $("cam-foto").onclick = () => camera.tira(); $("d-camera").onclose = () => camera.fecha();
+  $("cam-gira").onclick = () => { camera.lado = camera.lado === "user" ? "environment" : "user"; camera.liga(); };
+  $("cam-arquivo").onchange = e => { camera.doArquivo(e.target.files[0]); e.target.value = ""; };
+  $("sh-ouvir").onclick = () => { som.acorda(); const antes = { ...show }; Object.assign(show, { voz: true, discreto: false, vozNome: $("sh-vozes").value, volume: +$("sh-volume").value }); voz.fala("Pedro! 98 pontos! Lenda do karaokê! O microfone pediu autógrafo."); Object.assign(show, antes); };
+  if ("speechSynthesis" in window) speechSynthesis.getVoices(); // o navegador carrega a lista aos poucos
+
   if (CONVIDADO) {
     document.body.classList.add("convidado"); desenha(); entraNaSala();
     setInterval(cuidaDaConexao, 4000);
@@ -1444,7 +1640,8 @@ addEventListener("DOMContentLoaded", () => {
   const s = memoria.le("sessao", null);
   if (s) { E.fila = Array.isArray(s.fila) ? s.fila : []; E.atual = s.atual || null; posicao = s.posicao || 0; if (E.atual) E.fase = "pronto"; }
   E.controle = memoria.le("controle", false);
-  if (TESTE) { $("aviso").hidden = false; $("aviso").textContent = "Versão de teste do show de pontuação. A versão da festa continua no endereço normal."; }
+  if (TESTE) { $("aviso").hidden = false; $("aviso").textContent = "Versão de teste: fotos, melhores momentos e voz. A versão normal continua em appsarpi.github.io/karaoke"; }
+  if (window.crypto && crypto.subtle) cofre.abre().then(avisaCelulares).catch(() => {});
   registra("página aberta"); mudou(); aplicaVolume(); setInterval(() => { andamento(); olhaPreparo(); }, 400);
 
   $("volume").oninput = e => { volume = +e.target.value; mudo = false; memoria.grava("volume", volume); aplicaVolume(); };
