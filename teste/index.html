@@ -253,6 +253,9 @@ dialog a:not(.btn){color:var(--azul)}
 .sn-anima.sn-participar.sn-fim .sn-num{animation:sn-despenca 1.5s cubic-bezier(.5,0,.6,1)}
 @keyframes sn-despenca{0%{transform:none}25%{transform:rotate(14deg)}60%{transform:translateY(38%) rotate(-9deg)}78%{transform:translateY(-12%)}100%{transform:none}}
 @container (max-height:420px){.cena .sn-sai{bottom:auto;top:10px;right:10px;padding:6px 12px}.sn-titulo{font-size:min(6.6cqw,10cqh);white-space:nowrap}.cena .sn-frase{font-size:min(4.2cqw,16px)}.sn-roda{height:50cqh}}
+/* palco baixo (janela pequena ou com zoom): as logos já estão no topo, então saem daqui para não cobrir os botões */
+.palco .patro{pointer-events:none}
+@container (max-height:470px){.palco .patro{display:none}.palco .cena:not(.nota){padding-bottom:20px;gap:14px}.cena .quem{font-size:min(12cqw,26cqh)}}
 .palco.discreto-nota .cena.nota .sn-roda{height:clamp(130px,40cqh,460px)}
 .linha3{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
 #d-ajustes input[type=range]{width:100%;accent-color:var(--azul);height:34px}
