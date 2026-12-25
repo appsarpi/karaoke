@@ -66,7 +66,7 @@ input:focus,select:focus{outline:none;border-color:var(--azul)}
 .patro img{width:48px;height:48px;display:block;flex:none}
 .palco .patro{position:absolute;left:0;right:0;bottom:22px;margin:0;justify-content:center;gap:16px;font-size:clamp(16px,1.3vw,26px)}
 .palco .patro img{width:clamp(60px,6vw,120px);height:auto}
-.cena[hidden]+.patro,.rodape .patro{display:none}
+.cena[hidden]~.patro,.rodape .patro{display:none}
 .palco .cena{padding-bottom:calc(clamp(60px,6vw,120px) + 34px)}
 body.tv .rodape .patro{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:4px 10px;margin:0;padding:0 1.6vw;font-size:clamp(15px,1.1vw,22px)}
 body.tv .rodape .patro span{flex-basis:100%;text-align:center}
@@ -211,7 +211,28 @@ dialog a:not(.btn){color:var(--azul)}
 .palco.preparo .cena .quem{font-size:clamp(34px,4.6vw,84px)}
 .palco.preparo .cena .musica{font-size:clamp(20px,1.9vw,34px)}
 .palco.preparo .cena .conta{font-size:clamp(24px,2.5vw,46px)}
-.palco.preparo .patro,.cena.nota+#confete+.patro{display:none}
+.palco.preparo .patro,.cena.nota~.patro{display:none}
+
+/* ============ RANKING DA NOITE ============ */
+.ranking{background:var(--painel-2);border-left:5px solid var(--amarelo);padding:10px 14px;margin:4px 0 8px}
+.ranking h2{font-size:21px;color:var(--amarelo)}
+.ranking li{display:flex;align-items:center;gap:8px;padding:3px 0}
+.ranking b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.ranking strong{font:600 25px/1 var(--f-titulo);color:var(--amarelo)}
+.rodape .ranking{display:none}
+body.tv .rodape .ranking:not([hidden]){display:flex;flex-direction:column;justify-content:center;flex:0 0 17vw;min-width:0;margin:0;padding:0 1vw;background:none;border-left:3px solid var(--linha)}
+body.tv.com-ranking .convite small{display:none}
+body.tv.com-ranking .rodape .patro{padding:0 .8vw}
+body.tv.com-ranking .rodape .patro img{width:clamp(44px,7.5vh,92px)}
+body.tv.com-ranking .barra{padding:0 1.4vw;gap:1.2vw}
+body.tv.com-ranking .agora{flex:1.6}
+body.tv.com-ranking .agora .cantor{font-size:clamp(18px,1.75vw,36px)}
+body.tv.com-ranking .agora .titulo{font-size:clamp(22px,2.2vw,46px)}
+body.tv.com-ranking .depois{padding-left:1.2vw}
+body.tv.com-ranking .depois strong{font-size:clamp(24px,2.3vw,48px)}
+body.tv .ranking h2{font-size:clamp(17px,1.35vw,28px)}
+body.tv .ranking li{padding:0;font-size:clamp(18px,1.55vw,34px);line-height:1.25}
+body.tv .ranking strong{font-size:clamp(22px,1.9vw,42px)}
 
 /* ============ SHOW DE PONTUAÇÃO ============ */
 .palco{container-type:size}
@@ -223,7 +244,7 @@ dialog a:not(.btn){color:var(--azul)}
 .sn-roda svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .sn-roda circle{fill:none;stroke-width:7;stroke:#4a287488}
 .sn-roda .cheio{stroke:var(--cor);stroke-dasharray:100;stroke-dashoffset:100}
-.sn-num{font:600 clamp(48px,min(21cqh,17cqw),270px)/1 var(--f-titulo);font-variant-numeric:tabular-nums;color:#fff;z-index:1}
+.sn-num{font:600 clamp(60px,min(29cqh,20cqw),380px)/1 var(--f-titulo);font-variant-numeric:tabular-nums;color:#fff;z-index:1}
 .sn-titulo{font:600 clamp(28px,min(11cqh,7.4cqw),130px)/1 var(--f-titulo);color:var(--cor);min-height:1em;z-index:1}
 .cena .sn-frase{font-size:clamp(17px,4.2cqh,44px);color:var(--texto);max-width:34em;min-height:1.3em;z-index:1}
 .sn-medalhas{display:flex;flex-wrap:wrap;gap:1.2cqw;justify-content:center;z-index:1}
@@ -332,6 +353,7 @@ dialog a:not(.btn){color:var(--azul)}
             <button class="btn so-anfitriao" id="b-sair-tv"><svg class="i"><use href="#i-x"/></svg>Sair do modo TV</button>
           </div>
         </div>
+        <div class="ranking" hidden></div>
         <div class="patro"><span>Patrocínio</span><img data-logo="pedrinks" alt="pedrinks"><img data-logo="sarpi" alt="sarpi.lab"></div>
         <div class="convite" id="convite" hidden>
           <div class="qr" id="qr"></div>
@@ -355,6 +377,7 @@ dialog a:not(.btn){color:var(--azul)}
       </div>
       <div class="rolagem">
         <div id="resultados" hidden></div>
+        <div class="ranking" hidden></div>
         <div id="fila"></div>
       </div>
     </section>
@@ -469,6 +492,15 @@ const memoria = {
   },
   grava(k, v) { try { localStorage.setItem(GAVETA + k, JSON.stringify(v)); } catch (e) {} }
 };
+// Primeira vez no endereço principal depois da versão de teste: traz notas, ajustes, nomes, sala e fila de lá
+(function mudanca() {
+  if (TESTE || /[?&]sala=/.test(location.search) || memoria.le("mudou", false)) return;
+  const de = k => { try { return JSON.parse(localStorage.getItem("karaoke-teste." + k)); } catch (e) { return null; } };
+  if (!(de("notas") || []).length) return;
+  ["notas", "show", "nomes", "pausa", "controle", "volume", "sala"].forEach(k => { const v = de(k); if (v !== null) memoria.grava(k, v); });
+  const s = de("sessao"); if (s && (s.atual || (s.fila || []).length)) memoria.grava("sessao", s);
+  memoria.grava("mudou", true);
+})();
 function sorteia(n, letras = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789") {
   const b = crypto.getRandomValues(new Uint32Array(n));
   return Array.from(b, x => letras[x % letras.length]).join("");
@@ -884,7 +916,7 @@ async function recebePedido(d) {
 }
 function mandaEstado(aba) {
   const c = celulares.get(aba); if (!c || !rede) return;
-  rede.envia("c/" + aba, { t: "estado", v: versao, atual: resumo(E.atual, c.dono), fila: E.fila.map(m => resumo(m, c.dono)), fase: E.fase, placar: E.fase === "nota" ? E.placar : null, controle: E.controle });
+  rede.envia("c/" + aba, { t: "estado", v: versao, atual: resumo(E.atual, c.dono), fila: E.fila.map(m => resumo(m, c.dono)), fase: E.fase, placar: E.fase === "nota" ? E.placar : null, ranking: E.ranking || [], controle: E.controle });
 }
 function avisaCelulares() { versao = Math.max(versao + 1, Date.now()); celulares.forEach((c, aba) => mandaEstado(aba)); }
 function contaCelulares() {
@@ -904,7 +936,7 @@ function entraNaSala() {
     ultimoSinal = Date.now();
     if (d.t === "quem") fala({ t: "oi", eu });
     else if (d.t === "estado") {
-      if (d.v >= versaoVista) { versaoVista = d.v; Object.assign(E, { atual: d.atual, fila: d.fila, fase: d.fase, placar: d.placar, controle: d.controle }); }
+      if (d.v >= versaoVista) { versaoVista = d.v; Object.assign(E, { atual: d.atual, fila: d.fila, fase: d.fase, placar: d.placar, ranking: d.ranking, controle: d.controle }); }
       conectado = true; situacao("ok", "Sala " + sala); $("aviso").hidden = true; desenha();
     }
     else if (d.t === "resp" && pedidos.has(d.n)) { pedidos.get(d.n)(d); pedidos.delete(d.n); }
@@ -951,7 +983,7 @@ function desenha() {
   document.title = m && E.fase !== "erro" && E.fase !== "pronto" ? (m.ouvir ? m.titulo : m.cantor + " está cantando") + " | PedrOKE" : "PedrOKE";
   // barra "agora"
   const estado = m && { anuncio: "É a vez de", nota: "E a nota de", pausado: "Pausado", erro: "Não tocou", pronto: "Vai continuar", tocando: m.ouvir ? "Tocando agora" : "Cantando agora" }[E.fase];
-  $("a-cantor").textContent = !m ? (prox ? "Pronto para começar" : "Ninguém cantando ainda") : m.ouvir ? estado : E.fase === "nota" && E.placar ? m.cantor + " fez " + E.placar.valor.toLocaleString("pt-BR") + " pontos" : estado + (E.fase === "anuncio" ? " " : E.fase === "nota" ? " " + m.cantor + "..." : ": ") + (E.fase === "nota" ? "" : m.cantor);
+  $("a-cantor").textContent = !m ? (prox ? "Pronto para começar" : "Ninguém cantando ainda") : m.ouvir ? estado : E.fase === "nota" && E.placar ? m.cantor + " fez " + E.placar.valor + (E.placar.valor === 1 ? " ponto" : " pontos") : estado + (E.fase === "anuncio" ? " " : E.fase === "nota" ? " " + m.cantor + "..." : ": ") + (E.fase === "nota" ? "" : m.cantor);
   $("a-titulo").textContent = m ? m.titulo : prox ? "Primeira música: " + prox.titulo : "Escolha a primeira música";
   if (m && E.fase === "nota" && E.placar) $("a-titulo").textContent = E.placar.titulo;
   if (E.fase !== "tocando" && E.fase !== "pausado") $("a-titulo").style.setProperty("--p", "0%");
@@ -962,7 +994,7 @@ function desenha() {
   trocaIcone($("b-play"), tocando ? "pausa" : "play"); $("b-play").setAttribute("aria-label", tocando ? "Pausar" : "Tocar");
   $("b-play").disabled = E.fase === "parado" || E.fase === "erro"; $("b-prox").disabled = !m && !prox;
   $("controles").hidden = CONVIDADO && !(E.controle && conectado);
-  desenhaFila();
+  desenhaFila(); desenhaRanking();
   if (!CONVIDADO) desenhaPalco();
 }
 function desenhaPalco() {
@@ -1125,15 +1157,15 @@ const poucoMovimento = () => matchMedia("(prefers-reduced-motion:reduce)").match
 
 // Mude aqui os textos, as cores e os limites de cada classificação
 const NIVEIS = [
-  { id: "lenda", min: 9500, cor: "#ffdb3a", emoji: "🏆", titulo: "LENDA DO KARAOKÊ!", emojis: ["🏆", "👑", "✨"],
+  { id: "lenda", min: 95, cor: "#ffdb3a", emoji: "🏆", titulo: "LENDA DO KARAOKÊ!", emojis: ["🏆", "👑", "✨"],
     frases: ["O microfone pediu autógrafo.", "Alguém liga para a gravadora!", "A TV quase aplaudiu de pé.", "Isso foi ao vivo ou foi disco?"] },
-  { id: "ouro", min: 8500, cor: "#ffc64a", emoji: "🌟", titulo: "VOZ DE OURO!", emojis: ["🌟", "⭐", "✨"],
+  { id: "ouro", min: 85, cor: "#ffc64a", emoji: "🌟", titulo: "VOZ DE OURO!", emojis: ["🌟", "⭐", "✨"],
     frases: ["Que presença de palco!", "O chuveiro treinou bem essa voz.", "Já pode abrir o show.", "Brilhou mais que a árvore de Natal."] },
-  { id: "arrasou", min: 7000, cor: "#ff6db4", emoji: "🎤", titulo: "ARRASOU!", emojis: ["🎉", "🎤", "🥳", "💃"],
+  { id: "arrasou", min: 70, cor: "#ff6db4", emoji: "🎤", titulo: "ARRASOU!", emojis: ["🎉", "🎤", "🥳", "💃"],
     frases: ["A sala inteira sentiu.", "Pode pedir bis!", "Os vizinhos também curtiram.", "Isso é talento de família."] },
-  { id: "bem", min: 5000, cor: "#35c8ff", emoji: "😎", titulo: "MANDOU BEM!", emojis: ["😎", "👏", "🎶"],
+  { id: "bem", min: 50, cor: "#35c8ff", emoji: "😎", titulo: "MANDOU BEM!", emojis: ["😎", "👏", "🎶"],
     frases: ["Estilo não faltou.", "O refrão foi todo seu.", "Aquecimento feito, agora vem a próxima!", "Atitude nota dez."] },
-  { id: "potencial", min: 3000, cor: "#7dffbe", emoji: "😂", titulo: "TEM POTENCIAL!", emojis: ["😂", "🤪", "🐔", "🎈"],
+  { id: "potencial", min: 30, cor: "#7dffbe", emoji: "😂", titulo: "TEM POTENCIAL!", emojis: ["😂", "🤪", "🐔", "🎈"],
     frases: ["Criou uma versão exclusiva da música.", "A emoção chegou antes da melodia.", "Coragem: dez. O resto a gente ensaia.", "Remix autoral registrado!"] },
   { id: "participar", min: 0, cor: "#c08bff", emoji: "🤣", titulo: "O IMPORTANTE É PARTICIPAR!", emojis: ["😭", "🤣", "💧", "🫶"],
     frases: ["O jurado eletrônico estava com inveja.", "A máquina piscou bem na sua vez.", "Quem canta seus males espanta. Missão cumprida!", "Recurso aceito: você pode cantar de novo."] }
@@ -1176,19 +1208,40 @@ function altura(d, taxa) {
   for (let l = de; l <= ate; l++) { let s = 0; for (let i = 0; i < n; i += 2) s += d[i] * d[i + l]; s *= 2; if (s > melhor) { melhor = s; onde = l; } }
   return onde && melhor / base > .55 ? 12 * Math.log2(taxa / onde / 55) : 0;
 }
+// A nota compara cada pessoa com o que ESTE microfone costuma ouvir NESTA sala. Assim, microfone fraco ou TV alta
+// não prendem todo mundo no mesmo valor: a média da sala vira uns 74, e quem se destaca sobe ou desce a partir dela.
 function calculaNota(c) {
-  const limita = x => Math.max(0, Math.min(1, x));
   if (c && c.n > 80 && c.voz / c.n > .03) {
-    const presenca = limita(c.voz / c.n / .62), firmeza = limita(c.firme / c.voz / .8), energia = limita(c.soma / c.voz / .6);
-    return Math.round(limita(.12 + .42 * presenca + .28 * firmeza + .18 * energia + (Math.random() - .5) * .12) * 10000);
+    const presenca = c.voz / c.n, firmeza = c.firme / c.voz, energia = c.soma / c.voz, medida = .45 * presenca + .3 * firmeza + .25 * energia;
+    const sala = memoria.le("medidas", []).filter(x => Date.now() - x.em < 12 * 36e5).slice(-20).map(x => x.m), n = sala.length;
+    const media = n ? sala.reduce((a, x) => a + x, 0) / n : medida; // a primeira da noite serve de referência
+    const desvio = Math.max(.025, Math.sqrt((2 * .06 ** 2 + sala.reduce((a, x) => a + (x - media) ** 2, 0)) / (2 + n))), solto = n < 3 ? 1 : 2.2;
+    memoria.grava("medidas", [...memoria.le("medidas", []), { m: medida, em: Date.now() }].slice(-40));
+    const destaque = Math.max(-solto, Math.min(solto, (medida - media) / desvio)), sorte = Math.random() + Math.random() + Math.random() - 1.5;
+    registra("medição", "voz " + Math.round(presenca * 100) + "%, firmeza " + Math.round(firmeza * 100) + "%, volume " + Math.round(energia * 100) + "%");
+    return Math.round(Math.max(12, Math.min(100, 74 + 14 * destaque + 16 * sorte)));
   }
   // Sem microfone: sorteio que pende para as notas boas, com as engraçadas mais raras
   let x = Math.random(), i = [.12, .25, .31, .18, .1, .04].findIndex(p => (x -= p) < 0); if (i < 0) i = 2;
-  const teto = i ? NIVEIS[i - 1].min - 1 : 10000, piso = Math.max(NIVEIS[i].min, 1200);
+  const teto = i ? NIVEIS[i - 1].min - 1 : 100, piso = Math.max(NIVEIS[i].min, 12);
   return Math.round(piso + Math.random() * (teto - piso));
 }
 
 /* ---- recordes e momentos especiais ---- */
+// Notas antigas (0 a 10.000) são convertidas para 0 a 100
+const leNotas = () => memoria.le("notas", []).map(x => x.nota > 100 ? { ...x, nota: Math.round(x.nota / 100) } : x);
+// Os três melhores da noite (últimas 12 horas); cada nome aparece uma vez, com a melhor nota
+function melhores() {
+  const por = new Map();
+  for (const x of leNotas()) if (Date.now() - x.em < 12 * 36e5) { const k = mesmoNome(x.cantor), y = por.get(k); if (!y || x.nota > y.nota) por.set(k, { nome: x.cantor, nota: x.nota }); }
+  return [...por.values()].sort((a, b) => b.nota - a.nota).slice(0, 3);
+}
+function desenhaRanking() {
+  if (!CONVIDADO) { if (E.fase === "nota" && !E.placar) return; E.ranking = show.liga ? melhores() : []; } // durante o suspense, não entrega a nota
+  const l = E.ranking || []; document.body.classList.toggle("com-ranking", l.length > 0);
+  document.querySelectorAll(".ranking").forEach(c => { c.hidden = !l.length;
+    c.replaceChildren(el("h2", {}, "Ranking da noite"), el("ol", {}, ...l.map((x, i) => el("li", {}, el("span", {}, ["🥇", "🥈", "🥉"][i]), el("b", {}, x.nome), el("strong", {}, String(x.nota)))))); });
+}
 const mesmoNome = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 const ehDueto = s => /\s(e|&|com)\s|[,&+\/]/i.test(s);
 function momentos(cantor, nota, notas) {
@@ -1198,9 +1251,9 @@ function momentos(cantor, nota, notas) {
   if (dele.length && nota > maior(dele)) m.push("🥇 Novo recorde pessoal!");
   const duetos = noite.filter(x => ehDueto(x.cantor));
   if (ehDueto(cantor) && duetos.length && nota > maior(duetos)) m.push("🎶 Melhor dueto!");
-  if (nota >= 8500 && noite.length >= 2 && noite.slice(-2).every(x => x.nota >= 8500) && !(noite.length >= 3 && noite[noite.length - 3].nota >= 8500)) m.push("🔥 Três apresentações excelentes seguidas!");
+  if (nota >= 85 && noite.length >= 2 && noite.slice(-2).every(x => x.nota >= 85) && !(noite.length >= 3 && noite[noite.length - 3].nota >= 85)) m.push("🔥 Três apresentações excelentes seguidas!");
   // Prêmio de simpatia: no máximo um a cada quatro músicas, para quem não levou outro
-  if (!m.length && nota < 7000 && noite.length >= 2 && !noite.slice(-3).some(x => x.divertida) && Math.random() < .5) m.push("😂 Apresentação mais divertida!");
+  if (!m.length && nota < 70 && noite.length >= 2 && !noite.slice(-3).some(x => x.divertida) && Math.random() < .5) m.push("😂 Apresentação mais divertida!");
   return m.slice(0, 2);
 }
 
@@ -1295,7 +1348,7 @@ function festaDo(n, dur) {
 let roteiro = [], aposNota = null;
 const agenda = (s, f) => roteiro.push(setTimeout(f, s * 1000));
 function mostraNota(m) {
-  const nota = calculaNota(ouvido.para()), notas = memoria.le("notas", []), extras = momentos(m.cantor, nota, notas);
+  const nota = calculaNota(ouvido.para()), notas = leNotas(), extras = momentos(m.cantor, nota, notas);
   notas.push({ cantor: m.cantor, titulo: m.titulo, video: m.video, nota, em: Date.now(), divertida: extras.some(x => x.includes("divertida")) }); memoria.grava("notas", notas.slice(-400));
   registra("nota", m.cantor + " " + nota); clearInterval(relogio); paraVideo();
   apresenta(m.cantor, nota, extras, () => proxima(m.cantor));
@@ -1306,12 +1359,12 @@ function apresenta(cantor, nota, extras, depois) {
   const c = $("cena"), num = el("div", { class: "sn-num" }, "0"), titulo = el("div", { class: "sn-titulo" }), frase = el("p", { class: "sn-frase" }), medalhas = el("div", { class: "sn-medalhas" });
   const roda = el("div", { class: "sn-roda" }, num), ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg"); svg.setAttribute("viewBox", "0 0 100 100");
   const arcos = ["", "cheio"].map(cl => { const a = document.createElementNS(ns, "circle"); a.setAttribute("class", cl); a.setAttribute("cx", 50); a.setAttribute("cy", 50); a.setAttribute("r", 46); a.setAttribute("pathLength", 100); svg.append(a); return a; }); roda.prepend(svg);
-  const poe = v => { num.textContent = Math.round(v).toLocaleString("pt-BR"); arcos[1].style.strokeDashoffset = 100 - v / 100; };
+  const poe = v => { num.textContent = Math.round(v); arcos[1].style.strokeDashoffset = 100 - v; };
   c.className = "cena nota sn-" + n.id + (anima ? " sn-anima" : ""); c.style.setProperty("--cor", "#a857ff");
   const revela = () => {
     poe(nota); c.style.setProperty("--cor", n.cor); c.classList.add("sn-fim"); titulo.textContent = n.emoji + " " + n.titulo;
     if (show.frases && !show.discreto) frase.textContent = escolhe(n.frases);
-    E.placar = { valor: nota, titulo: n.titulo }; avisaCelulares(); desenha();
+    E.placar = { valor: nota, titulo: n.titulo }; desenha(); avisaCelulares();
   };
   const quem = el("div", { class: "sn-quem" }, cantor), sair = el("button", { class: "btn sn-sai", onclick: fechaNota }, "Continuar");
   $("palco").classList.toggle("discreto-nota", show.discreto);
@@ -1361,7 +1414,7 @@ async function salvaAjustesDoShow() {
 function demonstra() {
   if (E.atual || E.fase === "nota") return recado("Espere a música terminar para ver a demonstração.", true);
   som.acorda(); leAjustesDoShow(); $("d-ajustes").close();
-  const i = NIVEIS.findIndex(n => n.id === $("sh-nivel").value), teto = i ? NIVEIS[i - 1].min - 1 : 10000;
+  const i = NIVEIS.findIndex(n => n.id === $("sh-nivel").value), teto = i ? NIVEIS[i - 1].min - 1 : 100;
   // Não mexe na fila nem salva a nota
   E.atual = { id: "demo", video: "", titulo: "Demonstração", cantor: "Você", canal: "" };
   apresenta("Você", Math.round(sai(NIVEIS[i].min, teto)), i < 2 ? ["🥇 Novo recorde pessoal!"] : [], () => { E.atual = null; E.fase = "parado"; if (iniciado && E.fila.length) proxima(); else mudou(); });
@@ -1397,7 +1450,7 @@ addEventListener("DOMContentLoaded", () => {
   $("volume").oninput = e => { volume = +e.target.value; mudo = false; memoria.grava("volume", volume); aplicaVolume(); };
   $("b-mudo").onclick = () => { mudo = !mudo; aplicaVolume(); };
   $("b-tv").onclick = () => modoTv(true); $("b-sair-tv").onclick = () => modoTv(false); $("b-cheia").onclick = telaCheia;
-  $("sh-demo").onclick = demonstra; $("sh-zera").onclick = () => { $("d-ajustes").close(); confirma("Zerar todas as notas?", "Os recordes de todo mundo serão apagados.", "Zerar notas", () => { memoria.grava("notas", []); recado("Notas zeradas"); }); };
+  $("sh-demo").onclick = demonstra; $("sh-zera").onclick = () => { $("d-ajustes").close(); confirma("Zerar todas as notas?", "Os recordes de todo mundo serão apagados.", "Zerar notas", () => { memoria.grava("notas", []); memoria.grava("medidas", []); desenha(); avisaCelulares(); recado("Notas zeradas"); }); };
   $("b-ajustes").onclick = abreAjustes; $("f-ajustes").onsubmit = salvaAjustes; $("b-convidar").onclick = convida;
   $("s-sala").onclick = () => { $("d-ajustes").close(); confirma("Trocar o código da sala?", "Os celulares conectados saem e precisam entrar com o código novo. A fila continua.", "Trocar código", () => { sala = null; mostraConvite(false); abreSala(); }); };
   $("b-entrar").onclick = () => { $("e-erro").hidden = true; $("d-entrar").showModal(); };
