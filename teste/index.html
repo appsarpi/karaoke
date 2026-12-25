@@ -164,7 +164,7 @@ body.tv .palco{border:0;border-radius:0;box-shadow:none}
 body.tv .rodape{display:flex;align-items:stretch;background:var(--fundo);border-top:4px solid var(--roxo);box-shadow:0 0 30px #a857ff88;height:clamp(110px,17vh,190px);z-index:2}
 body.tv .barra{flex:1;min-width:0;padding:0 2.2vw;gap:2vw}
 body.tv .agora{flex:1.25}
-body.tv .agora .cantor{font-size:clamp(20px,2.1vw,40px)}
+body.tv .agora .cantor{font-size:clamp(18px,1.75vw,36px)}
 body.tv .agora .titulo{font-size:clamp(26px,2.9vw,58px)}
 body.tv .depois{display:block;flex:1;min-width:0;border-left:3px solid var(--linha);padding-left:2vw}
 body.tv .depois span{display:block;color:var(--suave);font-size:clamp(17px,1.4vw,28px)}
@@ -311,6 +311,45 @@ body.tv .ranking strong{font-size:clamp(22px,1.9vw,42px)}
 #cam-minhas .indo{opacity:.5}
 #cam-minhas img{height:92px;display:block;border-radius:2px}
 #cam-minhas .btn{position:absolute;right:0;top:0;width:44px;min-height:44px;background:#160726cc}
+/* ============ PARTICIPANTES, ÁREAS DO CELULAR E JÚRI ============ */
+.areas,.voce{display:none}
+body.convidado .areas{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;position:sticky;top:0;z-index:6;background:var(--fundo);padding:8px 0}
+.areas button{min-height:62px;border:0;border-bottom:4px solid var(--linha);background:var(--painel);font-weight:600;font-size:15px;line-height:1.15;cursor:pointer;color:var(--suave);position:relative;padding:6px 4px}
+.areas button span{display:block}
+.areas button[aria-current=true]{color:var(--texto);border-color:var(--azul);background:var(--painel-2)}
+.areas .chama{border-color:var(--rosa);color:#ffb3d6}
+.areas .chama::after{content:"";position:absolute;right:9px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--rosa)}
+body.convidado .voce:not([hidden]){display:block;width:100%;text-align:left;background:none;border:0;color:var(--suave);font-size:16px;font-weight:600;min-height:44px;padding:4px 0;cursor:pointer}
+body.convidado:not([data-area=pedir]) .busca,body.convidado:not([data-area=pedir]) #resultados,body.convidado[data-area=votar] .rolagem{display:none}
+body.convidado:not([data-area=festa]) .painel .ranking{display:none}
+.votar{padding:14px 0 24px;text-align:center}
+.votar h2{font-size:32px;margin-bottom:16px;overflow-wrap:anywhere}
+.v-botoes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.v-botoes button{min-height:190px;border:3px solid var(--linha);border-radius:var(--canto);background:var(--painel-2);font:600 clamp(20px,6vw,30px)/1.1 var(--f-titulo);cursor:pointer;color:var(--texto)}
+.v-botoes b{display:block;font-size:78px;line-height:1.15;font-weight:400}
+#v-nao[aria-pressed=true]{background:#b7e36a;border-color:#b7e36a;color:#22330a}
+#v-sim[aria-pressed=true]{background:var(--amarelo);border-color:var(--amarelo);color:#25103d}
+.votar p{color:var(--suave)}
+.pediu{color:var(--suave);font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.resultado{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--linha);padding:10px 0}
+.resultado .s{color:#ff9fcc;font-weight:600}.resultado .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.resultado strong{font:600 26px/1 var(--f-titulo);color:var(--amarelo)}
+.nomes .marcado{background:var(--azul);border-color:var(--azul);color:#0b2233}
+#q-nomes .btn,#c-nomes .btn{min-height:52px;font-size:18px;white-space:normal}
+#d-festa h3{font:600 20px/1.2 var(--f-titulo);color:var(--suave);margin:12px 0 2px}
+.pessoas li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;border-top:1px solid var(--linha);min-height:54px;color:var(--texto)}
+.pessoas li:has(form){display:block;padding:8px 0}
+.pessoas small{display:block;color:var(--suave);font-size:15px}
+.celular{grid-template-columns:auto minmax(0,1fr)!important;align-items:center;margin-top:8px}
+.jr-num{font:600 clamp(56px,min(34cqh,22cqw),420px)/.95 var(--f-titulo);color:var(--cor);z-index:1}
+.jr-placar{display:flex;align-items:center;gap:1.6cqw;width:min(86%,1500px);font-size:clamp(30px,13cqh,130px);line-height:1;z-index:1}
+.sem-juri .jr-placar{display:none}
+.jr-barra{flex:1;height:clamp(18px,6cqh,64px);background:#30154f;overflow:hidden;border-radius:var(--canto)}
+.jr-cheia{height:100%;width:50%;background:var(--cor);transition:width .5s cubic-bezier(.3,1.4,.5,1)}
+.cena .jr-votos{font-size:clamp(16px,3.6cqh,38px);color:var(--suave);z-index:1}
+.sn-juri .sn-titulo{font-size:clamp(26px,min(10cqh,6.2cqw),112px)}
+.sn-anima.sn-juri.sn-fim .jr-num{animation:sn-estoura .7s cubic-bezier(.2,1.7,.4,1)}
+@container (max-height:420px){.jr-placar{font-size:28px}.jr-num{font-size:26cqh}.cena .jr-votos{font-size:14px}}
 .linha3{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
 #d-ajustes input[type=range]{width:100%;accent-color:var(--azul);height:34px}
 #d-ajustes details>label{margin-top:10px}
@@ -348,6 +387,8 @@ body.tv .ranking strong{font-size:clamp(22px,1.9vw,42px)}
   <symbol id="i-ajuste" viewBox="0 0 24 24"><path d="M3 6h9V4h4v2h5v3h-5v2h-4V9H3zm0 9h3v-2h4v2h11v3H10v2H6v-2H3z"/></symbol>
   <symbol id="i-camera" viewBox="0 0 24 24"><path d="M8 4h8l2 3h4v13H2V7h4zm4 4.5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/></symbol>
   <symbol id="i-gira" viewBox="0 0 24 24"><path d="M12 4V1l5 4.5L12 10V7a5 5 0 0 0-5 5H4a8 8 0 0 1 8-8zm0 16v3l-5-4.5L12 14v3a5 5 0 0 0 5-5h3a8 8 0 0 1-8 8z"/></symbol>
+  <symbol id="i-gente" viewBox="0 0 24 24"><path d="M8 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm8.5 1a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zM1 20v-2c0-3 3-4.5 7-4.5s7 1.5 7 4.5v2zm16 0v-2c0-1.7-.7-3-1.8-4 4.4-.4 7.8 1 7.8 4v2z"/></symbol>
+  <symbol id="i-lapis" viewBox="0 0 24 24"><path d="M3 17.5V21h3.5L18 9.5 14.5 6zM16 4.5 19.5 8 22 5.5 18.5 2z"/></symbol>
   <symbol id="i-lupa" viewBox="0 0 24 24"><path d="M10 3a7 7 0 1 0 4.2 12.6l5 5 2.1-2.1-5-5A7 7 0 0 0 10 3zm0 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></symbol>
   <symbol id="i-link" viewBox="0 0 24 24"><path d="M4 6h7v3H6v6h5v3H3V6zm9 0h8v12h-8v-3h5V9h-5zM8 10.5h8v3H8z"/></symbol>
 </svg>
@@ -358,6 +399,7 @@ body.tv .ranking strong{font-size:clamp(22px,1.9vw,42px)}
     <div class="patro"><span>Patrocínio</span><img data-logo="pedrinks" alt="pedrinks"><img data-logo="sarpi" alt="sarpi.lab"></div>
     <span class="ligacao" id="ligacao" role="status"></span>
     <button class="btn so-anfitriao" id="b-entrar">Tenho um código</button>
+    <button class="btn so-anfitriao" id="b-festa" aria-label="Participantes"><svg class="i"><use href="#i-gente"/></svg><span class="rot">Participantes</span></button>
     <button class="btn so-anfitriao" id="b-tv" aria-label="Modo TV"><svg class="i"><use href="#i-tv"/></svg><span class="rot">Modo TV</span></button>
     <button class="btn so-anfitriao" id="b-ajustes" aria-label="Ajustes"><svg class="i"><use href="#i-ajuste"/></svg><span class="rot">Ajustes</span></button>
   </header>
@@ -393,13 +435,20 @@ body.tv .ranking strong{font-size:clamp(22px,1.9vw,42px)}
         <div class="patro"><span>Patrocínio</span><img data-logo="pedrinks" alt="pedrinks"><img data-logo="sarpi" alt="sarpi.lab"></div>
         <div class="convite" id="convite" hidden>
           <div class="qr" id="qr"></div>
-          <div class="txt"><small>Aponte a câmera do celular para pedir músicas</small><div class="codigo" id="codigo"></div></div>
+          <div class="txt"><small>Aponte a câmera do celular para pedir músicas e votar</small><div class="codigo" id="codigo"></div></div>
           <button class="btn" id="b-convidar">Enviar link</button>
         </div>
       </div>
     </section>
 
     <section class="painel" aria-label="Músicas">
+      <button class="voce" id="voce" hidden></button>
+      <nav class="areas" id="areas" aria-label="Áreas"><button data-area="pedir">🎤 <span>Pedir música</span></button><button data-area="votar">🤩 <span>Votar</span></button><button data-area="festa">📋 <span>Acompanhar</span></button></nav>
+      <div class="votar" id="votar" hidden>
+        <h2 id="v-titulo"></h2>
+        <div class="v-botoes" id="v-botoes"><button id="v-nao" aria-pressed="false"><b>🤢</b>REJEITADO</button><button id="v-sim" aria-pressed="false"><b>🤩</b>SENSACIONAL!</button></div>
+        <p id="v-texto"></p>
+      </div>
       <div class="busca">
         <form id="f-busca">
           <input type="search" id="q" placeholder="Música ou artista" aria-label="Pesquisar música" autocomplete="off" maxlength="200" enterkeyhint="search">
@@ -415,19 +464,44 @@ body.tv .ranking strong{font-size:clamp(22px,1.9vw,42px)}
         <div id="resultados" hidden></div>
         <div class="ranking" hidden></div>
         <div id="fila"></div>
+        <div id="juri-lista" hidden></div>
       </div>
     </section>
   </main>
 </div>
 
 <!-- Janela: quem vai cantar -->
-<dialog id="d-cantor"><form method="dialog" id="f-cantor">
+<dialog id="d-cantor"><div class="corpo">
   <h2>Quem vai cantar?</h2><p id="c-musica"></p>
-  <label>Nome <input type="text" id="c-nome" maxlength="40" required autocomplete="off" placeholder="Pode ser dupla: Ana e Beto"></label>
   <div class="nomes" id="c-nomes"></div>
+  <p id="c-vazio" hidden></p>
+  <label class="linha" id="c-cx-dupla"><input type="checkbox" id="c-dupla"> Vai ser dupla ou grupo</label>
+  <form class="linha3" id="f-novo" hidden><label>Alguém que não está na lista <input type="text" id="c-novo" maxlength="30" autocomplete="off" placeholder="Nome"></label><button class="btn">Cadastrar</button></form>
   <p class="erro" id="c-erro" role="alert" hidden></p>
-  <div class="pe"><button type="button" class="btn nu" data-fecha>Cancelar</button><button class="btn forte">Adicionar à fila</button></div>
-</form></dialog>
+  <div class="pe"><button type="button" class="btn nu" data-fecha>Cancelar</button><button type="button" class="btn forte" id="c-ok" hidden>Adicionar à fila</button></div>
+</div></dialog>
+
+<!-- Janela: quem é você (celular) -->
+<dialog id="d-quem"><div class="corpo">
+  <h2>Quem é você?</h2>
+  <p>Assim a festa sabe quem pediu cada música e quem votou. Depois você pode pedir músicas para qualquer pessoa cantar.</p>
+  <div class="nomes" id="q-nomes"></div>
+  <p id="q-dica"></p><p class="erro" id="q-erro" role="alert" hidden></p>
+  <button type="button" class="btn" id="q-publico">Sou apenas público</button>
+</div></dialog>
+
+<!-- Janela: participantes da festa (computador) -->
+<dialog id="d-festa"><div class="corpo">
+  <h2>Participantes da festa</h2>
+  <form class="linha3" id="f-pessoa"><label>Novo participante <input type="text" id="p-nome" maxlength="30" autocomplete="off" placeholder="Nome"></label><button class="btn forte">Adicionar</button></form>
+  <p class="erro" id="p-erro" role="alert" hidden></p>
+  <button type="button" class="btn" id="p-traz" hidden></button>
+  <div id="p-lista"></div>
+  <details id="p-cx-cel"><summary>Celulares e identificação</summary>
+    <p>Corrija aqui se alguém escolheu o nome errado. O controle por aparelho evita a maioria dos votos repetidos, mas não impede que alguém vote de novo usando outro celular.</p><div id="p-celulares"></div></details>
+  <details><summary>Histórico de apresentações</summary><div id="p-historico"></div></details>
+  <div class="pe" style="justify-content:space-between"><button type="button" class="btn nu" id="p-encerra">Encerrar a festa</button><button type="button" class="btn" data-fecha>Fechar</button></div>
+</div></dialog>
 
 <!-- Janela: adicionar por link -->
 <dialog id="d-link"><form method="dialog" id="f-link">
@@ -487,6 +561,8 @@ body.tv .ranking strong{font-size:clamp(22px,1.9vw,42px)}
     <label class="linha"><input type="checkbox" id="sh-voz"> Voz que anuncia a nota e o comentário</label>
     <div class="linha3"><label>Voz <select id="sh-vozes"></select></label><button type="button" class="btn" id="sh-ouvir">Ouvir</button></div>
     <label class="linha"><input type="checkbox" id="sh-fotos"> Fotos dos celulares e “Melhores momentos”</label>
+    <label class="linha"><input type="checkbox" id="sh-juri"> Júri popular: o público vota pelo celular</label>
+    <label>Votos necessários para valer <select id="sh-minimo"><option value="1">1 voto</option><option value="2">2 votos</option><option value="3">3 votos</option><option value="5">5 votos</option></select></label>
     <label>Volume dos efeitos e da voz <input type="range" id="sh-volume" min="0" max="100"></label>
     <label>Duração do show <select id="sh-dur"><option value="curta">Curta</option><option value="normal">Normal</option><option value="longa">Longa</option></select></label>
     <label class="linha"><input type="checkbox" id="sh-frases"> Comentários engraçados</label>
@@ -507,7 +583,7 @@ body.tv .ranking strong{font-size:clamp(22px,1.9vw,42px)}
 "use strict";
 /* =====================================================================
    PEDROKE
-   Partes: 1 Configuração · 2 Utilidades · 3 Estado e fila · 4 Player
+   Partes: 1 Configuração · 2 Utilidades · 3 Estado e fila · 3B Participantes e urna · 4 Player
            5 YouTube (busca) · 6 Sala (celulares) · 7 Telas · 8 Show de pontuação · 9 Início
    O computador da TV é o "anfitrião": ele guarda a fila e toca os vídeos.
    Os celulares são "convidados": mandam pedidos e recebem a fila pronta.
@@ -545,9 +621,10 @@ const memoria = {
 };
 // Primeira vez no endereço principal depois da versão de teste: traz notas, ajustes, nomes, sala e fila de lá
 (function mudanca() {
-  if (TESTE || /[?&]sala=/.test(location.search) || memoria.le("mudou", false)) return;
+  if (TESTE || /[?&]sala=/.test(location.search)) return;
   const de = k => { try { return JSON.parse(localStorage.getItem("karaoke-teste." + k)); } catch (e) { return null; } };
-  if (!(de("notas") || []).length) return;
+  const f = de("festa"); if (f && f.pessoas && f.pessoas.length && !(memoria.le("festa", {}).pessoas || []).length) memoria.grava("festa", { pessoas: f.pessoas });
+  if (memoria.le("mudou", false) || !(de("notas") || []).length) return;
   ["notas", "show", "nomes", "pausa", "controle", "volume", "sala"].forEach(k => { const v = de(k); if (v !== null) memoria.grava(k, v); });
   const s = de("sessao"); if (s && (s.atual || (s.fila || []).length)) memoria.grava("sessao", s);
   memoria.grava("mudou", true);
@@ -608,10 +685,17 @@ let posicao = 0;           // segundo em que a música parou, para continuar dep
 const op = {
   adiciona(m, dono) {
     const item = { id: sorteia(10), video: texto(m.video, 11), titulo: texto(m.titulo, 140) || "Música sem nome",
-                   canal: texto(m.canal, 80), ouvir: m.ouvir === true,
-                   cantor: m.ouvir === true ? "" : texto(m.cantor, 40), dono: texto(dono, 40) };
+                   canal: texto(m.canal, 80), ouvir: m.ouvir === true, cantores: [], cantor: "", dono: texto(dono, 40) };
     if (!/^[\w-]{11}$/.test(item.video)) return { erro: "Esse link não é de um vídeo do YouTube." };
-    if (!item.ouvir && !item.cantor) return { erro: "Escreva o nome de quem vai cantar." };
+    if (!item.ouvir) { // só nomes da lista oficial, conferidos aqui pelo id
+      const ids = Array.isArray(m.cantores) ? [...new Set(m.cantores.map(x => texto(x, 12)))] : [];
+      if (!ids.length) return { erro: "Escolha quem vai cantar." };
+      if (ids.length > 4 || !ids.every(pessoa)) return { erro: "Esse nome não está na lista de participantes." };
+      item.cantores = ids; item.cantor = juntaNomes(ids.map(i => pessoa(i).nome));
+    }
+    const q = dono === eu ? { p: "anfitriao", nome: "" } : gente.de(dono); // quem pediu, que pode não ser quem canta
+    if (!q) return { erro: "Diga primeiro quem é você." };
+    item.pediu = q.p; item.pediuNome = q.p === "anfitriao" || q.p === PUBLICO ? "" : q.nome;
     if (E.fila.length >= CONFIG.maxFila) return { erro: "A fila está cheia. Cantem algumas antes de adicionar mais." };
     const ultima = E.fila[E.fila.length - 1] || E.atual;
     if (ultima && ultima.video === item.video) return { erro: "Essa música já é a última da fila. Escolha outra ou espere entrar mais uma no meio." };
@@ -641,6 +725,83 @@ function mudou() {
   desenha();
 }
 
+/* ---------- 3B. PARTICIPANTES, IDENTIFICAÇÃO E URNA (só o anfitrião altera) ----------
+   pessoa    = nome da lista oficial, com id próprio (o nome pode mudar, o id não)
+   aparelho  = um celular, reconhecido pelo código sorteado que ele guarda ("dono"); nunca é mostrado a ninguém
+   Quem pede (item.pediu), quem canta (item.cantores) e quem vota são coisas separadas. */
+const PUBLICO = "publico", VALIDADE = 12 * 36e5; // identificação de celular vale 12 horas
+const festa = Object.assign({ ed: sorteia(6), pessoas: [], aparelhos: {}, urna: { ap: null, votos: [], fechada: true } }, CONVIDADO ? {} : memoria.le("festa", {}));
+const salvaFesta = () => memoria.grava("festa", festa);
+const pessoa = id => festa.pessoas.find(p => p.id === id);
+const juntaNomes = l => l.length < 2 ? l[0] || "" : l.slice(0, -1).join(", ") + " e " + l[l.length - 1];
+// Reescreve os nomes na fila, na música atual e no histórico a partir dos ids; se alguém saiu da lista, o nome antigo fica
+function atualizaNomes() {
+  const troca = x => { if (x && x.cantores && x.cantores.length && x.cantores.every(pessoa)) x.cantor = juntaNomes(x.cantores.map(i => pessoa(i).nome)); return x; };
+  E.fila.forEach(troca); troca(E.atual); memoria.grava("notas", leNotas().map(troca));
+}
+// Músicas e notas antigas, de antes da lista oficial, passam a pertencer à pessoa cadastrada com o mesmo nome
+function vinculaAntigas() {
+  const liga = x => { if (x && !x.ouvir && x.cantor && !(x.cantores && x.cantores.length)) { const p = festa.pessoas.find(p => mesmoNome(p.nome) === mesmoNome(x.cantor)); if (p) x.cantores = [p.id]; } return x; };
+  E.fila.forEach(liga); liga(E.atual); memoria.grava("notas", leNotas().map(liga));
+}
+const gente = {
+  valida(nome, menos) {
+    if (!nome) return "Escreva um nome.";
+    if (festa.pessoas.some(p => p.id !== menos && mesmoNome(p.nome) === mesmoNome(nome))) return "Já existe " + nome + " na lista. Use um sobrenome ou apelido.";
+    return festa.pessoas.length >= 80 && !menos ? "A lista está cheia." : "";
+  },
+  acrescenta(n) { const nome = texto(n, 30), erro = this.valida(nome); if (erro) return { erro }; const p = { id: "P" + sorteia(9), nome }; festa.pessoas.push(p); vinculaAntigas(); this.pronto(); return { ok: true, id: p.id }; },
+  renomeia(id, n) { const nome = texto(n, 30), p = pessoa(id), erro = !p ? "Essa pessoa já saiu da lista." : this.valida(nome, id); if (erro) return { erro }; p.nome = nome; this.pronto(); return { ok: true }; },
+  remove(id) {
+    if (E.atual && (E.atual.cantores || []).includes(id)) return { erro: "Essa pessoa está cantando agora. Espere a música acabar." };
+    festa.pessoas = festa.pessoas.filter(p => p.id !== id); E.fila = E.fila.filter(m => !(m.cantores || []).includes(id));
+    for (const a of Object.values(festa.aparelhos)) if (a.p === id) a.p = null;
+    this.pronto(); return { ok: true };
+  },
+  pronto() { atualizaNomes(); salvaFesta(); mudou(); desenhaParticipantes(); },
+  // O celular pode se identificar, e quem é público pode virar participante. Trocar de um participante para outro é só no computador.
+  identifica(dono, p, admin) {
+    if (p !== null && p !== PUBLICO && !pessoa(p)) return { erro: "Esse nome não está mais na lista." };
+    const a = festa.aparelhos[dono] || (festa.aparelhos[dono] = { p: null, n: 1 + Math.max(0, ...Object.values(festa.aparelhos).map(x => x.n || 0)) });
+    if (!admin && a.p && a.p !== PUBLICO && a.p !== p) return { erro: "Este celular já é de " + (pessoa(a.p) || {}).nome + ". Para trocar, peça a quem cuida do computador." };
+    a.p = p; a.em = Date.now(); urna.revisa(); salvaFesta(); return { ok: true };
+  },
+  de(dono) { const a = festa.aparelhos[dono]; if (!a || !a.p) return null; return a.p === PUBLICO ? { p: PUBLICO, nome: "Público" } : pessoa(a.p) ? { p: a.p, nome: pessoa(a.p).nome } : null; }
+};
+const cantorDe = (m, p) => !!(m && p && (m.cantores || []).includes(p));
+const urna = {
+  // A votação abre sozinha quando a pessoa começa a cantar e fecha quando o resultado do público vai ser revelado
+  abre(m) { if (m.ouvir) return; festa.urna = { ap: m.ap, votos: [], fechada: false }; salvaFesta(); },
+  aberta() { const m = E.atual; return !!(show.juri && m && !m.ouvir && m.ap && festa.urna.ap === m.ap && !festa.urna.fechada && (E.fase === "tocando" || E.fase === "pausado" || E.fase === "nota")); },
+  // Um voto por aparelho e por participante: votar de novo troca o voto anterior
+  vota(dono, ap, v) {
+    const q = gente.de(dono);
+    if (!q) return { erro: "Diga primeiro quem é você." };
+    if (!this.aberta() || ap !== E.atual.ap) return { erro: "A votação desta apresentação já fechou." };
+    if (v !== 0 && v !== 1) return { erro: "Voto inválido." };
+    if (cantorDe(E.atual, q.p)) return { erro: "Quem está cantando não vota na própria apresentação." };
+    festa.urna.votos = festa.urna.votos.filter(x => x.d !== dono && (q.p === PUBLICO || x.p !== q.p)).concat({ d: dono, p: q.p, v });
+    salvaFesta(); return { ok: true };
+  },
+  // Se o administrador corrige uma identificação, os votos acompanham: cantor perde o voto, e a mesma pessoa não conta duas vezes
+  revisa() {
+    if (festa.urna.fechada) return; const vistos = new Set(), r = [];
+    for (const x of [...festa.urna.votos].reverse()) { const a = festa.aparelhos[x.d], p = a && a.p; if (!p || cantorDe(E.atual, p) || (p !== PUBLICO && vistos.has(p))) continue; vistos.add(p); r.unshift({ ...x, p }); }
+    festa.urna.votos = r;
+  },
+  meu(dono) { const x = festa.urna.votos.find(x => x.d === dono); return x ? x.v : null; },
+  conta() { const n = festa.urna.votos.length, s = festa.urna.votos.filter(x => x.v === 1).length; return { n, s, pct: n ? Math.round(100 * s / n) : 0, vale: n >= show.minimo }; },
+  // Fecha, guarda só os totais no histórico e apaga quem votou em quê
+  fecha(m) {
+    if (festa.urna.fechada || festa.urna.ap !== m.ap) return null;
+    this.revisa(); const r = this.conta(); festa.urna = { ap: m.ap, votos: [], fechada: true }; salvaFesta();
+    const l = leNotas(), x = l.find(x => x.ap === m.ap); if (x) { x.juri = r; memoria.grava("notas", l); }
+    registra("júri", r.s + " de " + r.n); return r;
+  }
+};
+const publica = ap => { const l = leNotas(), x = l.find(x => x.ap === ap); if (x && !x.publico) { x.publico = true; memoria.grava("notas", l); } };
+const resultadosPublicos = () => leNotas().filter(x => x.publico && x.juri && Date.now() - x.em < VALIDADE).slice(-15).reverse().map(x => ({ cantor: x.cantor, titulo: x.titulo, nota: x.nota, n: x.juri.n, pct: x.juri.vale ? x.juri.pct : null }));
+
 /* ---------- 4. PLAYER (YouTube IFrame Player API) ---------- */
 let player = null, playerPronto = false, relogio = null, vigia = null, tentativaApi = null;
 let durVista = 0, retomadas = 0; // maior duração vista (anúncios têm duração menor) e quantas vezes já retomamos
@@ -664,6 +825,7 @@ function carregaApi() {
 }
 async function toca(inicio = 0) {
   const m = E.atual; if (!m) return;
+  if (!m.ap || !inicio) { m.ap = sorteia(8); urna.abre(m); }
   E.fase = "tocando"; comecou = false; posicao = inicio; durVista = 0; retomadas = 0; registra("toca", m.titulo + " em " + inicio + "s"); mudou(); acordada();
   if (!m.ouvir) ouvido.comeca();
   clearTimeout(vigia);
@@ -713,7 +875,7 @@ function terminou() {
   const d = player.getDuration() || 0, fimDeVerdade = d > 90 && t >= d - 3; // mais de 90 s: não é anúncio
   if (!fimDeVerdade && durVista && durVista - t > 8 && retoma()) return;
   const m = E.atual; if (m.ouvir) return proxima("", true); // só ouvindo: sem palmas
-  if (show.liga) return mostraNota(m);
+  if (show.liga || show.juri) return mostraNota(m);
   confete(); proxima(m.cantor);
 }
 /* PREPARO: o próximo vídeo abre junto com a contagem. Se o YouTube mostrar anúncio, ele passa nesse tempo,
@@ -738,6 +900,7 @@ function olhaPreparo() {
 }
 function solta() {
   clearInterval(relogio); const m = E.atual;
+  m.ap = sorteia(8); urna.abre(m);
   E.fase = "tocando"; comecou = rodou; posicao = 0; durVista = 0; retomadas = 0; registra("toca", m.titulo + (esperaExtra ? " (esperou anúncio " + esperaExtra + "s)" : ""));
   if (segurando) player.playVideo();
   ouvido.comeca(); mudou();
@@ -794,7 +957,7 @@ function alterna() {
 function pula(quem = "computador") {
   if (E.fase === "nota") return fechaNota();
   // Pulou só o finalzinho? Vale como música cantada e ganha nota.
-  if (iniciado && show.liga && E.atual && !E.atual.ouvir && (E.fase === "tocando" || E.fase === "pausado") && durVista > 60 && posicao / durVista > .8) { paraVideo(); return mostraNota(E.atual); }
+  if (iniciado && (show.liga || show.juri) && E.atual && !E.atual.ouvir && (E.fase === "tocando" || E.fase === "pausado") && durVista > 60 && posicao / durVista > .8) { paraVideo(); return mostraNota(E.atual); }
   registra("pulou", quem);
   if (E.atual && iniciado) recado((quem === "celular" ? "Um celular pulou a música" : "Música pulada") + ". Para voltar, use o botão no palco.", true);
   if (!E.atual && !E.fila.length) return;
@@ -877,7 +1040,7 @@ let sala = CONVIDADO ? salaDoLink : memoria.le("sala", null), rede = null;
 if (TESTE && !CONVIDADO) try { if (JSON.parse(localStorage.getItem("karaoke.sala")) === sala) sala = null; } catch (e) {}
 const linkDaSala = () => location.origin + location.pathname + "?sala=" + sala;
 const instancia = sorteia(12); // identifica esta aba
-const resumo = (m, dono) => m && { id: m.id, video: m.video, titulo: m.titulo, canal: m.canal, cantor: m.cantor, ouvir: !!m.ouvir, meu: !!dono && m.dono === dono };
+const resumo = (m, dono) => m && { id: m.id, video: m.video, titulo: m.titulo, canal: m.canal, cantor: m.cantor, ouvir: !!m.ouvir, ap: m.ap, pediu: m.pediuNome && m.pediuNome !== m.cantor ? m.pediuNome : "", meu: !!dono && m.dono === dono };
 
 class Rede {
   constructor(codigo, canal, aoReceber, aoMudar) {
@@ -949,14 +1112,21 @@ async function recebePedido(d) {
   }
   const aba = texto(d.de, 12); if (!/^[A-Z0-9]{12}$/.test(aba)) return;
   const manda = r => rede && rede.envia("c/" + aba, r), responde = r => manda({ t: "resp", n: d.n, ...r });
-  if (d.t === "oi") { celulares.set(aba, { dono: texto(d.eu, 40), visto: Date.now() }); contaCelulares(); return mandaEstado(aba); }
+  if (d.t === "oi") {
+    const dono = texto(d.eu, 40); celulares.set(aba, { dono, visto: Date.now() }); contaCelulares();
+    // O celular lembra quem é; só vale se for desta festa e se o computador ainda não souber (a correção do administrador ganha)
+    if (d.ed === festa.ed && d.p && !festa.aparelhos[dono]) gente.identifica(dono, texto(d.p, 12));
+    desenhaParticipantes(); return mandaEstado(aba);
+  }
   const c = celulares.get(aba); if (!c) return manda({ t: "quem" }); // o computador recarregou: pede para se apresentar
   c.visto = Date.now();
   if (d.t === "ping") return d.v === versao ? manda({ t: "pong" }) : mandaEstado(aba);
   if (d.t === "adiciona") {
-    const r = op.adiciona(d.m || {}, c.dono); responde(r);
-    if (r.ok) recado((d.m.ouvir === true ? texto(d.m.titulo, 60) : texto(d.m.cantor, 40)) + " entrou na fila");
+    const m = d.m || {}, r = !m.ouvir && !m.cantores ? { erro: "Atualize esta página no celular para escolher o cantor." } : op.adiciona(m, c.dono); responde(r);
+    if (r.ok) recado((m.ouvir === true ? texto(m.titulo, 60) : juntaNomes(m.cantores.map(i => (pessoa(i) || {}).nome))) + " entrou na fila");
   }
+  else if (d.t === "identifica") { const r = gente.identifica(c.dono, d.p === PUBLICO ? PUBLICO : texto(d.p, 12)); responde(r); mandaEstado(aba); desenhaParticipantes(); }
+  else if (d.t === "voto") { const r = urna.vota(c.dono, d.ap, d.v); responde(r); mandaEstado(aba); if (r.ok) desenha(); }
   else if (d.t === "remove") responde(op.remove(d.id, c.dono));
   else if (d.t === "foto") { let r; try { r = await chegouFoto(d, c.dono); } catch (e) { r = { erro: "A foto não pôde ser lida." }; } responde(r); }
   else if (d.t === "apagafoto") responde(apagaFoto(d.f, c.dono));
@@ -971,9 +1141,11 @@ async function recebePedido(d) {
 }
 function mandaEstado(aba) {
   const c = celulares.get(aba); if (!c || !rede) return;
-  rede.envia("c/" + aba, { t: "estado", v: versao, atual: resumo(E.atual, c.dono), fila: E.fila.map(m => resumo(m, c.dono)), fase: E.fase, placar: E.fase === "nota" ? E.placar : null, ranking: E.ranking || [], fotos: show.liga && show.fotos && !!cofre.minha, pk: cofre.minha, controle: E.controle });
+  rede.envia("c/" + aba, { t: "estado", v: versao, atual: resumo(E.atual, c.dono), fila: E.fila.map(m => resumo(m, c.dono)), fase: E.fase, placar: E.fase === "nota" ? E.placar : null, ranking: E.ranking || [], fotos: show.liga && show.fotos && !!cofre.minha, pk: cofre.minha, controle: E.controle,
+    ed: festa.ed, pessoas: festa.pessoas, voce: gente.de(c.dono), resultados: E.resultados || [],
+    juri: { liga: show.juri, aberta: urna.aberta(), meu: urna.aberta() ? urna.meu(c.dono) : null, canto: cantorDe(E.atual, (gente.de(c.dono) || {}).p) } });
 }
-function avisaCelulares() { versao = Math.max(versao + 1, Date.now()); celulares.forEach((c, aba) => mandaEstado(aba)); }
+function avisaCelulares() { E.resultados = resultadosPublicos(); versao = Math.max(versao + 1, Date.now()); celulares.forEach((c, aba) => mandaEstado(aba)); }
 function contaCelulares() {
   if (!rede || !rede.ligada) return;
   const n = new Set([...celulares.values()].map(c => c.dono)).size;
@@ -982,6 +1154,8 @@ function contaCelulares() {
 
 // ---- lado do convidado ----
 let pedidos = new Map(), nPedido = 0, ultimoSinal = 0, tentandoDesde = 0, conectado = false, versaoVista = 0;
+// O celular guarda quem é, junto com a edição da festa, para não perguntar de novo se a página for reaberta
+const apresentaSe = () => { const q = memoria.le("quem", {}); fala({ t: "oi", eu, ed: q.ed, p: q.p }); };
 const fala = m => rede.envia("anfitriao", { ...m, de: instancia });
 function entraNaSala() {
   if (rede) rede.fecha();
@@ -989,13 +1163,13 @@ function entraNaSala() {
   const r = rede = new Rede(sala, "c/" + instancia, d => {
     if (rede !== r || !d) return;
     ultimoSinal = Date.now();
-    if (d.t === "quem") fala({ t: "oi", eu });
+    if (d.t === "quem") apresentaSe();
     else if (d.t === "estado") {
-      if (d.v >= versaoVista) { versaoVista = d.v; Object.assign(E, { atual: d.atual, fila: d.fila, fase: d.fase, placar: d.placar, ranking: d.ranking, fotos: d.fotos, pk: d.pk, controle: d.controle }); }
+      if (d.v >= versaoVista) { versaoVista = d.v; Object.assign(E, { atual: d.atual, fila: d.fila, fase: d.fase, placar: d.placar, ranking: d.ranking, fotos: d.fotos, pk: d.pk, controle: d.controle, ed: d.ed, pessoas: d.pessoas || [], voce: d.voce, resultados: d.resultados || [], juri: d.juri || {} }); memoria.grava("quem", d.voce ? { ed: d.ed, p: d.voce.p } : {}); }
       conectado = true; situacao("ok", "Sala " + sala); $("aviso").hidden = true; desenha();
     }
     else if (d.t === "resp" && pedidos.has(d.n)) { pedidos.get(d.n)(d); pedidos.delete(d.n); }
-  }, ligada => { if (rede === r && ligada && !conectado) fala({ t: "oi", eu }); });
+  }, ligada => { if (rede === r && ligada && !conectado) apresentaSe(); });
 }
 // A cada 4 segundos: se está fora, bate na porta de novo; se está dentro, confirma que a sala continua lá
 function cuidaDaConexao() {
@@ -1004,7 +1178,7 @@ function cuidaDaConexao() {
     if (agora - ultimoSinal > 22000) return caiu("A conexão com a sala caiu.");
     return fala({ t: "ping", v: versaoVista });
   }
-  if (rede.ligada) fala({ t: "oi", eu });
+  if (rede.ligada) apresentaSe();
   if (agora - tentandoDesde > 12000 && $("aviso").hidden)
     caiu(!window.crypto || !crypto.subtle ? "Este navegador não consegue entrar na sala. Tente pelo Chrome ou Safari."
        : rede.ligada ? "A sala " + sala + " não respondeu. Confira se o karaokê está aberto no computador da TV e se o código é este."
@@ -1037,8 +1211,8 @@ function desenha() {
   const m = E.atual, prox = E.fila[0];
   document.title = m && E.fase !== "erro" && E.fase !== "pronto" ? (m.ouvir ? m.titulo : m.cantor + " está cantando") + " | PedrOKE" : "PedrOKE";
   // barra "agora"
-  const estado = m && { anuncio: "É a vez de", nota: "E a nota de", pausado: "Pausado", erro: "Não tocou", pronto: "Vai continuar", tocando: m.ouvir ? "Tocando agora" : "Cantando agora" }[E.fase];
-  $("a-cantor").textContent = !m ? (prox ? "Pronto para começar" : "Ninguém cantando ainda") : m.ouvir ? estado : E.fase === "nota" && E.placar ? m.cantor + " fez " + E.placar.valor + (E.placar.valor === 1 ? " ponto" : " pontos") : estado + (E.fase === "anuncio" ? " " : E.fase === "nota" ? " " + m.cantor + "..." : ": ") + (E.fase === "nota" ? "" : m.cantor);
+  const estado = m && { anuncio: "É a vez de", nota: show.liga || CONVIDADO ? "E a nota de" : "E o público achou de", pausado: "Pausado", erro: "Não tocou", pronto: "Vai continuar", tocando: m.ouvir ? "Tocando agora" : "Cantando agora" }[E.fase];
+  $("a-cantor").textContent = !m ? (prox ? "Pronto para começar" : "Ninguém cantando ainda") : m.ouvir ? estado : E.fase === "nota" && E.placar && E.placar.linha ? E.placar.linha : E.fase === "nota" && E.placar ? m.cantor + " fez " + E.placar.valor + (E.placar.valor === 1 ? " ponto" : " pontos") : estado + (E.fase === "anuncio" ? " " : E.fase === "nota" ? " " + m.cantor + "..." : ": ") + (E.fase === "nota" ? "" : m.cantor);
   $("a-titulo").textContent = m ? m.titulo : prox ? "Primeira música: " + prox.titulo : "Escolha a primeira música";
   if (m && E.fase === "nota" && E.placar) $("a-titulo").textContent = E.placar.titulo;
   if (E.fase !== "tocando" && E.fase !== "pausado") $("a-titulo").style.setProperty("--p", "0%");
@@ -1050,6 +1224,8 @@ function desenha() {
   $("b-play").disabled = E.fase === "parado" || E.fase === "erro"; $("b-prox").disabled = !m && !prox;
   $("b-foto").hidden = !(CONVIDADO && conectado && podeFotografar()); if (CONVIDADO && $("d-camera").open) camera.mostra();
   $("controles").hidden = CONVIDADO && !(E.controle && conectado);
+  if (!CONVIDADO && urna.aberta() && E.fase !== "nota" && festa.urna.votos.length) $("a-cantor").textContent += " (" + vezes(festa.urna.votos.length, "voto", "votos") + ")";
+  if (CONVIDADO) desenhaAreas();
   desenhaFila(); desenhaRanking();
   if (!CONVIDADO) desenhaPalco();
 }
@@ -1083,7 +1259,7 @@ function desenhaFila() {
     !CONVIDADO && n ? el("button", { class: "btn nu", onclick: () => confirma("Limpar a fila inteira?", n === 1 ? "A música que está esperando será removida." : "As " + n + " músicas que estão esperando serão removidas.", "Limpar fila", op.limpa) }, "Limpar fila") : null);
   const corpo = n ? el("ol", {}, ...E.fila.map((m, i) => el("li", { class: "item" + (novas.has(m.id) ? " nova" : "") },
     el("div", { class: "pos" }, String(i + 1)), el("img", { src: capa(m.video), alt: "", loading: "lazy" }),
-    el("div", {}, el("div", { class: "t" }, m.titulo), el("div", { class: "s" + (m.ouvir ? " ouvir" : "") }, m.ouvir ? "Só ouvir" : m.cantor)),
+    el("div", {}, el("div", { class: "t" }, m.titulo), el("div", { class: "s" + (m.ouvir ? " ouvir" : "") }, m.ouvir ? "Só ouvir" : m.cantor), (m.pediuNome && m.pediuNome !== m.cantor) || m.pediu && CONVIDADO ? el("div", { class: "pediu" }, "Pedida por " + (CONVIDADO ? m.pediu : m.pediuNome)) : null),
     el("div", { class: "fim" },
       !CONVIDADO && i > 0 ? el("button", { class: "btn nu icone", "aria-label": "Subir " + m.titulo, title: "Cantar antes", onclick: () => op.sobe(m.id) }, icone("sobe")) : null,
       !CONVIDADO || m.meu ? el("button", { class: "btn nu icone", "aria-label": "Remover " + m.titulo, title: "Remover", onclick: async () => { const r = await faz.remove(m.id); recado(r.erro || "Música removida", !!r.erro); } }, icone("x")) : null)
@@ -1123,26 +1299,120 @@ let escolhida = null, adicionando = false;
 const tipoAtual = () => document.querySelector("[name=tipo]:checked").value;
 // Para cantar, pergunta o nome. Para ouvir, entra direto na fila e os resultados ficam abertos para escolher mais.
 async function escolheu(m) {
+  if (CONVIDADO && !E.voce) return perguntaQuem();
   if (tipoAtual() === "cantar") return perguntaCantor(m);
   if (adicionando) return;
   adicionando = true; const r = await faz.adiciona({ ...m, ouvir: true }); adicionando = false;
   recado(r.erro || (r.pos ? "Entrou na fila, na posição " + r.pos : "Tocando agora"), !!r.erro);
 }
+const listaDeNomes = () => [...(CONVIDADO ? E.pessoas || [] : festa.pessoas)].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+let marcados = [];
 function perguntaCantor(m) {
-  escolhida = m; const nomes = memoria.le("nomes", []);
-  $("c-musica").textContent = m.titulo; $("c-erro").hidden = true;
-  $("c-nome").value = CONVIDADO ? nomes[0] || "" : "";
-  $("c-nomes").replaceChildren(...nomes.slice(0, 10).map(n => el("button", { type: "button", class: "btn", onclick: () => { $("c-nome").value = n; $("f-cantor").requestSubmit(); } }, n)));
-  $("d-cantor").showModal(); if (!nomes.length || !CONVIDADO) $("c-nome").focus();
+  escolhida = m; marcados = []; $("c-dupla").checked = false; $("c-musica").textContent = m.titulo; $("c-erro").hidden = true; $("c-novo").value = "";
+  desenhaCantores(); $("d-cantor").showModal();
 }
-async function confirmaCantor(ev) {
-  ev.preventDefault(); const cantor = texto($("c-nome").value, 40), b = $("f-cantor").querySelector(".forte");
-  if (!cantor || b.disabled) return;
-  b.disabled = true; const r = await faz.adiciona({ ...escolhida, cantor }); b.disabled = false;
+function desenhaCantores() {
+  const l = listaDeNomes(), dupla = $("c-dupla").checked, eu1 = CONVIDADO && E.voce ? E.voce.p : null; if (!dupla) marcados = [];
+  l.sort((a, b) => (b.id === eu1) - (a.id === eu1)); // no celular, a própria pessoa vem primeiro
+  $("c-nomes").replaceChildren(...l.map(p => el("button", { type: "button", class: "btn" + (marcados.includes(p.id) ? " marcado" : ""), "aria-pressed": String(marcados.includes(p.id)), onclick: () => {
+    if (!$("c-dupla").checked) { marcados = [p.id]; return mandaCantores(); }
+    marcados = marcados.includes(p.id) ? marcados.filter(x => x !== p.id) : [...marcados, p.id].slice(0, 4); desenhaCantores();
+  } }, p.nome + (p.id === eu1 ? " (você)" : ""))));
+  $("c-vazio").hidden = l.length > 0; $("c-vazio").textContent = CONVIDADO ? "A lista de participantes ainda está vazia. Peça a quem cuida do computador para cadastrar os nomes." : "Cadastre abaixo quem vai cantar.";
+  $("c-cx-dupla").hidden = l.length < 2; $("f-novo").hidden = CONVIDADO; $("c-ok").hidden = !dupla; $("c-ok").disabled = marcados.length < 2;
+}
+let mandando = false;
+async function mandaCantores() {
+  if (mandando || !marcados.length) return; mandando = true;
+  const ids = marcados, nome = juntaNomes(ids.map(i => (listaDeNomes().find(p => p.id === i) || {}).nome)), r = await faz.adiciona({ video: escolhida.video, titulo: escolhida.titulo, canal: escolhida.canal, cantores: ids }); mandando = false;
+  if (r.erro) { $("c-erro").textContent = r.erro; $("c-erro").hidden = false; return desenhaCantores(); }
+  $("d-cantor").close(); fechaBusca(); recado(r.pos ? nome + " está na posição " + r.pos + " da fila" : nome + ", é a sua vez!");
+}
+function novoNoPedido(ev) { // só no computador: cadastra na lista oficial e já usa
+  ev.preventDefault(); const r = gente.acrescenta($("c-novo").value);
   if (r.erro) { $("c-erro").textContent = r.erro; $("c-erro").hidden = false; return; }
-  memoria.grava("nomes", [cantor, ...memoria.le("nomes", []).filter(n => n.toLowerCase() !== cantor.toLowerCase())].slice(0, 20));
-  $("d-cantor").close(); fechaBusca();
-  recado(r.pos ? cantor + " está na posição " + r.pos + " da fila" : cantor + ", é a sua vez!");
+  $("c-novo").value = ""; $("c-erro").hidden = true; marcados = $("c-dupla").checked ? [...marcados, r.id].slice(0, 4) : [r.id];
+  if ($("c-dupla").checked) desenhaCantores(); else mandaCantores();
+}
+
+// ---- celular: quem é você ----
+function perguntaQuem() {
+  const v = E.voce; if (v && v.p !== PUBLICO) return recado("Você é " + v.nome + ". Se estiver errado, peça para corrigir no computador da TV.");
+  $("q-erro").hidden = true; desenhaQuem(); if (!$("d-quem").open) $("d-quem").showModal();
+}
+function desenhaQuem() {
+  const l = listaDeNomes();
+  $("q-nomes").replaceChildren(...l.map(p => el("button", { type: "button", class: "btn", onclick: () => souEu(p.id) }, p.nome)));
+  $("q-dica").textContent = l.length ? "Seu nome não está aqui? Entre como público agora e peça a quem cuida do computador para incluir você." : "Os nomes ainda não foram cadastrados. Entre como público agora e troque depois, quando o seu aparecer.";
+}
+async function souEu(p) {
+  const r = await pede({ t: "identifica", p });
+  if (r.erro) { $("q-erro").textContent = r.erro; $("q-erro").hidden = false; return; }
+  $("d-quem").close();
+}
+// ---- celular: as três áreas ----
+let area = "pedir";
+function abreArea(a) { area = a; if (a !== "pedir") fechaBusca(); desenhaAreas(); scrollTo(0, 0); }
+function desenhaAreas() {
+  document.body.dataset.area = area; const v = E.voce, j = E.juri || {}, m = E.atual;
+  $("voce").hidden = !v; if (v) $("voce").textContent = v.p === PUBLICO ? "Você está como público. Toque para escolher seu nome" : "Você é " + v.nome;
+  if (conectado && !v && !$("d-quem").open) perguntaQuem(); else if ($("d-quem").open) desenhaQuem();
+  if ($("d-cantor").open && !mandando) desenhaCantores();
+  const pode = j.aberta && !j.canto;
+  document.querySelectorAll("[data-area]").forEach(b => { b.setAttribute("aria-current", String(b.dataset.area === area)); if (b.dataset.area === "votar") { b.classList.toggle("chama", !!(pode && j.meu === null)); b.hidden = j.liga === false; } });
+  if (j.liga === false && area === "votar") area = "pedir";
+  $("votar").hidden = area !== "votar"; $("v-botoes").hidden = !pode;
+  $("v-nao").setAttribute("aria-pressed", String(j.meu === 0)); $("v-sim").setAttribute("aria-pressed", String(j.meu === 1));
+  $("v-titulo").textContent = pode ? "O que achou de " + m.cantor + "?" : j.aberta && j.canto ? "Agora o palco é seu!" : "Votação fechada";
+  $("v-texto").textContent = pode ? (j.meu === null ? "Toque para votar. O voto é secreto." : "Voto registrado. Dá para mudar até o resultado aparecer na TV.")
+    : j.aberta && j.canto ? "Quem canta não vota na própria apresentação. O público decide." : "A votação abre quando alguém começar a cantar.";
+  const l = E.resultados || []; $("juri-lista").hidden = area !== "festa" || j.liga === false;
+  $("juri-lista").replaceChildren(el("div", { class: "cab" }, el("h2", {}, "Resultados do júri")), l.length ? el("ul", {}, ...l.map(x => el("li", { class: "resultado" },
+    el("div", {}, el("div", { class: "s" }, x.cantor), el("div", { class: "t" }, x.titulo), el("div", { class: "pediu" }, vezes(x.n, "voto", "votos") + (x.nota != null ? ", nota " + x.nota : ""))),
+    el("strong", {}, x.pct === null ? "Sem júri" : x.pct + "%")))) : el("p", { class: "vazio" }, "Os resultados aparecem aqui depois de cada apresentação."));
+}
+let votando = false;
+async function votar(v) {
+  if (votando || !E.atual) return; votando = true; const antes = E.juri.meu; E.juri.meu = v; desenhaAreas(); // marca na hora e desfaz se o computador recusar
+  const r = await pede({ t: "voto", ap: E.atual.ap, v }); votando = false;
+  if (r.erro) { E.juri.meu = antes; desenhaAreas(); recado(r.erro, true); }
+}
+
+// ---- computador: participantes da festa ----
+let editando = null;
+function desenhaParticipantes(sempre) {
+  if (CONVIDADO || (!sempre && !$("d-festa").open)) return;
+  const notas = leNotas().filter(x => Date.now() - x.em < VALIDADE), dele = p => notas.filter(x => (x.cantores || []).includes(p.id)), ja = festa.pessoas.filter(p => dele(p).length), nao = festa.pessoas.filter(p => !dele(p).length);
+  const antigos = [...new Set([...memoria.le("nomes", []), ...leNotas().map(x => x.cantor)].map(n => texto(n, 30)))].filter(n => n && !ehDueto(n) && !gente.valida(n));
+  $("p-traz").hidden = !antigos.length; $("p-traz").textContent = "Trazer nomes já usados: " + antigos.slice(0, 3).join(", ") + (antigos.length > 3 ? " e mais " + (antigos.length - 3) : ""); $("p-traz").nomes = antigos;
+  const linha = p => {
+    const n = dele(p), com = n.filter(x => x.nota != null), jr = n.filter(x => x.juri && x.juri.vale), aprov = jr.length ? Math.round(jr.reduce((a, x) => a + x.juri.pct, 0) / jr.length) : null, fila = E.fila.filter(m => (m.cantores || []).includes(p.id)).length;
+    const info = [n.length ? "cantou " + vezes(n.length, "vez", "vezes") : "", com.length ? "melhor nota " + Math.max(...com.map(x => x.nota)) : "", aprov !== null ? aprov + "% de aprovação" : "", fila ? vezes(fila, "música na fila", "músicas na fila") : ""].filter(Boolean).join(", ");
+    if (editando === p.id) { const i = el("input", { type: "text", maxlength: "30", value: p.nome, "aria-label": "Novo nome de " + p.nome });
+      return el("li", {}, el("form", { class: "linha3", onsubmit: e => { e.preventDefault(); const r = gente.renomeia(p.id, i.value); if (r.erro) return recado(r.erro, true); editando = null; desenhaParticipantes(); } }, i, el("button", { class: "btn forte" }, "Salvar"))); }
+    return el("li", {}, el("div", {}, el("b", {}, p.nome), info ? el("small", {}, info) : null),
+      el("button", { type: "button", class: "btn nu icone", "aria-label": "Editar " + p.nome, onclick: () => { editando = p.id; desenhaParticipantes(); const i = document.querySelector("#p-lista input"); if (i) { i.focus(); i.select(); } } }, icone("lapis")),
+      el("button", { type: "button", class: "btn nu icone", "aria-label": "Remover " + p.nome, onclick: () => confirma("Remover " + p.nome + "?", fila ? "As músicas dessa pessoa também saem da fila. As notas já dadas continuam no histórico." : "As notas já dadas continuam no histórico.", "Remover", () => { const r = gente.remove(p.id); recado(r.erro || p.nome + " saiu da lista", !!r.erro); }) }, icone("x")));
+  };
+  const grupo = (t, l) => l.length ? [el("h3", {}, t + " (" + l.length + ")"), el("ul", { class: "pessoas" }, ...l.sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR")).map(linha))] : [];
+  if (!(editando && document.activeElement && document.activeElement.closest("#p-lista form"))) // não apaga o que está sendo digitado
+    $("p-lista").replaceChildren(...(festa.pessoas.length ? [...grupo("Ainda não cantaram", nao), ...grupo("Já cantaram", ja)] : [el("p", {}, "Nenhum participante ainda. Só quem estiver nesta lista pode ser escolhido para cantar.")]));
+  const ligados = new Set([...celulares.values()].map(c => c.dono)), donos = [...new Set([...ligados, ...Object.keys(festa.aparelhos)])];
+  donos.forEach(d => { if (!festa.aparelhos[d]) festa.aparelhos[d] = { p: null, em: Date.now(), n: 1 + Math.max(0, ...Object.values(festa.aparelhos).map(x => x.n || 0)) }; });
+  if (!(document.activeElement && document.activeElement.closest("#p-celulares")))
+    $("p-celulares").replaceChildren(...(donos.length ? donos.sort((a, b) => festa.aparelhos[a].n - festa.aparelhos[b].n).map(d => { const a = festa.aparelhos[d], s = el("select", { "aria-label": "Quem usa o celular " + a.n, onchange: e => { gente.identifica(d, e.target.value || null, true); e.target.blur(); mudou(); desenhaParticipantes(); } },
+      el("option", { value: "" }, "Não identificado"), el("option", { value: PUBLICO }, "Público"), ...listaDeNomes().map(p => el("option", { value: p.id }, p.nome))); s.value = a.p || "";
+      return el("label", { class: "celular" }, "Celular " + a.n + (ligados.has(d) ? "" : " (desconectado)"), s); }) : [el("p", {}, "Nenhum celular entrou ainda.")]));
+  $("p-historico").replaceChildren(...(notas.length ? notas.slice(-30).reverse().map(x => el("div", { class: "resultado" }, el("div", {}, el("div", { class: "s" }, x.cantor), el("div", { class: "t" }, x.titulo)),
+    el("strong", {}, (x.nota != null ? x.nota : "–") + (x.juri ? " | " + (x.juri.vale ? x.juri.pct + "%" : "sem júri") : "")))) : [el("p", {}, "As apresentações de hoje aparecem aqui, com a nota e a aprovação do público.")]));
+}
+function novoParticipante(ev) { ev.preventDefault(); const r = gente.acrescenta($("p-nome").value); $("p-erro").hidden = !r.erro; $("p-erro").textContent = r.erro || ""; if (r.ok) { $("p-nome").value = ""; $("p-nome").focus(); } }
+function trazNomes() { ($("p-traz").nomes || []).forEach(n => gente.acrescenta(n)); }
+function encerraFesta() {
+  confirma("Encerrar a festa?", "Apaga a identificação dos celulares, os votos e os resultados do júri. A lista de participantes, as notas e a fila continuam.", "Encerrar", () => {
+    festa.aparelhos = {}; festa.urna = { ap: null, votos: [], fechada: true }; festa.ed = sorteia(6); memoria.grava("notas", leNotas().map(x => { const y = { ...x }; delete y.juri; return y; }));
+    salvaFesta(); mudou(); desenhaParticipantes(); recado("Festa encerrada. Cada celular vai se identificar de novo.");
+  });
 }
 // ---- por link ----
 function abreLink(url) {
@@ -1208,7 +1478,7 @@ function telaCheia() {
 }
 /* ---------- 8. SHOW DE PONTUAÇÃO ----------
    Partes: preferências · microfone e nota · recordes · sons · efeitos na tela · roteiro do show */
-const show = Object.assign({ liga: true, mic: false, anima: true, som: true, volume: 70, dur: "normal", frases: true, discreto: false, voz: true, vozNome: "", fotos: true }, memoria.le("show", {}));
+const show = Object.assign({ liga: true, mic: false, anima: true, som: true, volume: 70, dur: "normal", frases: true, discreto: false, voz: true, vozNome: "", fotos: true, juri: true, minimo: 2 }, memoria.le("show", {}));
 const poucoMovimento = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
 
 // Mude aqui os textos, as cores e os limites de cada classificação
@@ -1289,7 +1559,7 @@ const leNotas = () => memoria.le("notas", []).map(x => x.nota > 100 ? { ...x, no
 // Os três melhores da noite (últimas 12 horas); cada nome aparece uma vez, com a melhor nota
 function melhores() {
   const por = new Map();
-  for (const x of leNotas()) if (Date.now() - x.em < 12 * 36e5) { const k = mesmoNome(x.cantor), y = por.get(k); if (!y || x.nota > y.nota) por.set(k, { nome: x.cantor, nota: x.nota }); }
+  for (const x of leNotas()) if (x.nota != null && Date.now() - x.em < 12 * 36e5) { const k = chaveDe(x), y = por.get(k); if (!y || x.nota > y.nota) por.set(k, { nome: x.cantor, nota: x.nota }); }
   return [...por.values()].sort((a, b) => b.nota - a.nota).slice(0, 3);
 }
 function desenhaRanking() {
@@ -1299,14 +1569,17 @@ function desenhaRanking() {
     c.replaceChildren(el("h2", {}, "Ranking da noite"), el("ol", {}, ...l.map((x, i) => el("li", {}, el("span", {}, ["🥇", "🥈", "🥉"][i]), el("b", {}, x.nome), el("strong", {}, String(x.nota)))))); });
 }
 const mesmoNome = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-const ehDueto = s => /\s(e|&|com)\s|[,&+\/]/i.test(s);
-function momentos(cantor, nota, notas) {
-  const noite = notas.filter(x => Date.now() - x.em < 12 * 36e5), dele = notas.filter(x => mesmoNome(x.cantor) === mesmoNome(cantor));
+// A nota pertence ao id oficial; o nome só vale para registros antigos, de antes da lista
+const chaveDe = x => x.cantores && x.cantores.length ? [...x.cantores].sort().join("+") : mesmoNome(x.cantor);
+const ehDueto = s => /\s(e|&|com)\s|[,&+\/]/i.test(s), dupla = x => x.cantores && x.cantores.length ? x.cantores.length > 1 : ehDueto(x.cantor);
+function momentos(m0, nota, notas) {
+  const cantor = m0.cantor;
+  const noite = notas.filter(x => Date.now() - x.em < 12 * 36e5), dele = notas.filter(x => chaveDe(x) === chaveDe(m0));
   const maior = l => Math.max(...l.map(x => x.nota)), m = [];
   if (noite.length >= 2 && nota > maior(noite)) m.push("🏆 Maior pontuação da noite!");
   if (dele.length && nota > maior(dele)) m.push("🥇 Novo recorde pessoal!");
-  const duetos = noite.filter(x => ehDueto(x.cantor));
-  if (ehDueto(cantor) && duetos.length && nota > maior(duetos)) m.push("🎶 Melhor dueto!");
+  const duetos = noite.filter(x => dupla(x));
+  if (dupla(m0) && duetos.length && nota > maior(duetos)) m.push("🎶 Melhor dueto!");
   if (nota >= 85 && noite.length >= 2 && noite.slice(-2).every(x => x.nota >= 85) && !(noite.length >= 3 && noite[noite.length - 3].nota >= 85)) m.push("🔥 Três apresentações excelentes seguidas!");
   // Prêmio de simpatia: no máximo um a cada quatro músicas, para quem não levou outro
   if (!m.length && nota < 70 && noite.length >= 2 && !noite.slice(-3).some(x => x.divertida) && Math.random() < .5) m.push("😂 Apresentação mais divertida!");
@@ -1355,21 +1628,22 @@ const som = {
   boing(t) { for (let i = 0; i < 6; i++) this.nota(t + i * .09, 170 + (i % 2) * 210, .1, .24 - i * .03, "sine", 380 - (i % 2) * 210); },
   divertido(t) { [523, 659, 784, 659, 784, 1047].forEach((f, i) => this.nota(t + i * .13, f, .15, .17, "triangle")); },
   recorde(t) { [784, 988, 1175, 1568, 1976, 2349].forEach((f, i) => { this.nota(t + i * .08, f, .45, .13, "sine"); this.nota(t + i * .08, f * 2, .3, .05, "sine"); }); },
+  grilos(t) { for (let v = 0; v < 4; v++) for (let i = 0; i < 6; i++) this.nota(t + v * .75 + i * .055, 4300 + (v % 2) * 250, .035, .09, "sine"); },
   foguete(t) { this.nota(t, 500, .4, .05, "sine", 1700); this.chiado(t + .42, .7, .34, 700, .5, "lowpass"); }
 };
 
 /* ---- efeitos na tela: um único canvas, no máximo ~220 peças ---- */
-let festa = 0;
-function paraFesta() { festa++; const c = $("confete"); if (c) c.getContext("2d").clearRect(0, 0, c.width, c.height); }
+let vezEfeito = 0;
+function paraFesta() { vezEfeito++; const c = $("confete"); if (c) c.getContext("2d").clearRect(0, 0, c.width, c.height); }
 function desenhaFesta(cria, dur) {
   if (!show.anima || poucoMovimento()) return;
-  const c = $("confete"), g = c.getContext("2d"), escala = Math.min(1, 1280 / (c.clientWidth || 1)), vez = ++festa; // em 4K desenha menor e o navegador amplia
+  const c = $("confete"), g = c.getContext("2d"), escala = Math.min(1, 1280 / (c.clientWidth || 1)), vez = ++vezEfeito; // em 4K desenha menor e o navegador amplia
   const W = c.width = Math.round(c.clientWidth * escala), H = c.height = Math.round(c.clientHeight * escala), ps = [], comeco = performance.now(); let antes = comeco;
   const carimbos = {}, carimbo = (e, t) => carimbos[e + t] || (carimbos[e + t] = (() => { const k = document.createElement("canvas"); k.width = k.height = t * 1.3; const x = k.getContext("2d"); x.font = t + "px serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(e, t * .65, t * .7); return k; })());
   const poe = p => { if (ps.length < 220) ps.push(Object.assign({ vx: 0, vy: 0, g: 0, a: 0, va: 0, r: 8, vida: dur }, p)); };
   const passo = cria(poe, W, H);
   requestAnimationFrame(function quadro(t) {
-    if (vez !== festa) return;
+    if (vez !== vezEfeito) return;
     const s = Math.max(0, (t - comeco) / 1000), dt = Math.min(.05, Math.max(0, (t - antes) / 1000)); antes = t; g.clearRect(0, 0, W, H);
     if (passo && s < dur - 1) passo(s, dt);
     for (let i = ps.length - 1; i >= 0; i--) {
@@ -1530,16 +1804,63 @@ const camera = {
 // Fotos de mentira, desenhadas aqui, para a demonstração
 function fotosDeExemplo() { return [["#ff4fa3", "#a857ff", "🎤"], ["#35c8ff", "#30154f", "🕺"], ["#ffdb3a", "#ff4fa3", "🎶"]].map(([a, b, e], i) => { const c = document.createElement("canvas"); c.width = i === 1 ? 640 : 480; c.height = i === 1 ? 480 : 640; const g = c.getContext("2d"), d = g.createLinearGradient(0, 0, c.width, c.height); d.addColorStop(0, a); d.addColorStop(1, b); g.fillStyle = d; g.fillRect(0, 0, c.width, c.height); g.font = "230px serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(e, c.width / 2, c.height / 2); return c.toDataURL("image/jpeg", .8); }); }
 
+/* ---- júri popular: segundo ato do show, separado da nota ---- */
+// "base" escolhe os efeitos da festa. Mude aqui títulos, limites e frases.
+const JURI = [
+  { id: "aprovadissimo", min: 90, base: "lenda", cor: "#ffdb3a", emoji: "🤩", titulo: "APROVADÍSSIMO PELO PÚBLICO!", emojis: ["🤩", "🏆", "💛"],
+    frases: ["Já tem gente pedindo selfie.", "O fã-clube abre amanhã às nove.", "Unanimidade assim só com sobremesa.", "O público quer turnê!", "Cuidado com os paparazzi na cozinha."] },
+  { id: "ama", min: 75, base: "ouro", cor: "#ff9fcc", emoji: "😍", titulo: "O PÚBLICO TE AMA!", emojis: ["😍", "💖", "🌹"],
+    frases: ["Jogaram flores. E um guardanapo.", "O coração da sala é seu.", "Pediram bis até na garagem.", "Isso é carinho de fã antigo."] },
+  { id: "passou", min: 60, base: "arrasou", cor: "#7dffbe", emoji: "😄", titulo: "VOCÊ PASSOU NO TESTE!", emojis: ["😄", "✅", "🎉"],
+    frases: ["Carimbado, assinado e aprovado.", "A banca se reuniu e disse sim.", "Passou sem precisar de recuperação.", "O diploma chega pelo correio."] },
+  { id: "dividido", min: 40, base: "bem", cor: "#35c8ff", emoji: "🤔", titulo: "O PÚBLICO FICOU DIVIDIDO!", emojis: ["🤔", "⚖️", "🍿"],
+    frases: ["Vai ter debate no jantar.", "Metade chorou, metade foi buscar água.", "O assunto do grupo da família está garantido.", "Empate técnico, revanche marcada."] },
+  { id: "naoperdoou", min: 20, base: "potencial", cor: "#ffb35c", emoji: "😅", titulo: "O PÚBLICO NÃO PERDOOU!", emojis: ["😅", "🍅", "🙈"],
+    frases: ["Plateia exigente, artista valente.", "O júri estava com fome.", "Todo grande artista já passou por isso.", "A próxima música é a da virada."] },
+  { id: "rejeitado", min: 0, base: "participar", cor: "#b7e36a", emoji: "🤢", titulo: "REJEITADO PELO PÚBLICO!", emojis: ["🤢", "🍅", "🫣", "🫶"],
+    frases: ["O público pede desculpas e um abraço.", "Incompreendido hoje, clássico amanhã.", "Os tomates eram orgânicos.", "Recurso aceito: escolha outra e volte!"] }
+];
+const SEM_JURI = { id: "faltou", cor: "#c4aee0", emoji: "🦗", titulo: "FALTARAM JURADOS!", emojis: ["🦗", "💤", "🍿"],
+  frases: ["O júri foi buscar mais farofa.", "Só se ouviram os grilos.", "Os jurados estavam ocupados com a sobremesa.", "Celular na mão, gente: a próxima precisa de votos!"] };
+const vezes = (n, um, muitos) => n + " " + (n === 1 ? um : muitos);
+function mostraJuri(cantor, r, anima, toca, k, segue) {
+  const j = r.vale ? JURI.find(x => r.pct >= x.min) : SEM_JURI, c = $("cena"), comentario = show.frases ? escolhe(j.frases) : "";
+  const num = el("div", { class: "jr-num" }, "?"), barra = el("div", { class: "jr-cheia" }), titulo = el("div", { class: "sn-titulo" }), frase = el("p", { class: "sn-frase" }), votos = el("p", { class: "jr-votos" });
+  paraFesta(); c.className = "cena nota sn-juri" + (anima ? " sn-anima" : ""); c.style.setProperty("--cor", j.cor);
+  c.replaceChildren(el("div", { class: "sn-quem" }, "Júri popular: " + cantor), num,
+    el("div", { class: "jr-placar" }, el("span", {}, "🤢"), el("div", { class: "jr-barra" }, barra), el("span", {}, "🤩")), titulo, frase, votos,
+    el("button", { class: "btn sn-sai", onclick: fechaNota }, "Continuar"));
+  const T = anima ? 2.4 * k : 0;
+  if (anima) { if (toca) { som.suspense(0, T); } [25, 85, 40, 70].forEach((v, i) => agenda(.1 + i * T / 4.4, () => barra.style.width = v + "%")); }
+  agenda(T, () => {
+    c.classList.add("sn-fim"); titulo.textContent = (r.vale ? j.emoji + " " : "") + j.titulo; frase.textContent = comentario;
+    num.textContent = r.vale ? r.pct + "%" : j.emoji; c.classList.toggle("sem-juri", !r.vale); barra.style.width = (r.vale ? r.pct : 50) + "%";
+    votos.textContent = r.vale ? vezes(r.n, "voto", "votos") + ": " + r.s + " sensacional, " + (r.n - r.s) + " rejeitado" : r.n ? "Só chegou " + vezes(r.n, "voto", "votos") + ". São precisos " + show.minimo + "." : "Nenhum voto chegou.";
+    E.placar = { linha: cantor + (r.vale ? ": " + r.pct + "% de aprovação" : ": faltaram jurados"), titulo: j.titulo };
+    if (E.atual && E.atual.ap) publica(E.atual.ap); desenha(); avisaCelulares();
+    if (anima) festaDo({ id: j.base || "potencial", emojis: j.emojis }, 5 * k + 1);
+    if (toca) { if (!r.vale) som.grilos(0); else if (r.pct >= 75) { som.prato(0); som.trombetas(.1); som.aplausos(.5, 4); som.gritos(.8, 6); } else if (r.pct >= 60) { som.prato(0); som.divertido(.1); som.aplausos(.5, 3); } else if (r.pct >= 40) { som.boing(0); som.divertido(.7); } else { som.derrota(0); som.risadas(2.5, 3); som.aplausos(3.4, 1.6, .5); } }
+    if (toca || show.voz) agenda(.9, () => voz.fala((r.vale ? r.pct + " por cento de aprovação! " : "") + j.titulo.charAt(0) + j.titulo.slice(1).toLowerCase() + " " + comentario));
+  });
+  agenda(T + Math.max(4.8, 5.6 * k), () => depoisDaVoz(segue));
+}
+
 /* ---- roteiro do show ---- */
 let roteiro = [], aposNota = null;
 const agenda = (s, f) => roteiro.push(setTimeout(f, s * 1000));
 function mostraNota(m) {
-  const nota = calculaNota(ouvido.para()), notas = leNotas(), extras = momentos(m.cantor, nota, notas);
-  notas.push({ cantor: m.cantor, titulo: m.titulo, video: m.video, nota, em: Date.now(), divertida: extras.some(x => x.includes("divertida")) }); memoria.grava("notas", notas.slice(-400));
-  registra("nota", m.cantor + " " + nota); clearInterval(relogio); paraVideo();
-  apresenta(m.cantor, nota, extras, () => { album.limpa(); proxima(m.cantor); }, () => album.id === m.id ? melhoresFotos() : []);
+  const nota = show.liga ? calculaNota(ouvido.para()) : null, notas = leNotas(), extras = show.liga ? momentos(m, nota, notas.filter(x => x.nota != null)) : [];
+  // Uma linha por apresentação: quem pediu, quem cantou, a nota e (depois) o resultado do júri
+  notas.push({ ap: m.ap, cantores: m.cantores || [], cantor: m.cantor, pediu: m.pediu, titulo: m.titulo, canal: m.canal, video: m.video, nota, em: Date.now(), divertida: extras.some(x => x.includes("divertida")) }); memoria.grava("notas", notas.slice(-400));
+  if (show.liga) registra("nota", m.cantor + " " + nota); clearInterval(relogio); paraVideo(); ouvido.para();
+  const depois = () => { if (show.juri) urna.fecha(m); publica(m.ap); album.limpa(); proxima(m.cantor); };
+  const juri = show.juri ? (anima, toca, k, segue) => { const r = urna.fecha(m) || { n: 0, s: 0, pct: 0, vale: false }; avisaCelulares(); mostraJuri(m.cantor, r, anima, toca, k, segue); } : null;
+  if (show.liga) return apresenta(m.cantor, nota, extras, depois, () => album.id === m.id ? melhoresFotos() : [], juri);
+  // só o júri, sem nota
+  roteiro.forEach(clearTimeout); roteiro = []; aposNota = depois; E.placar = null; E.fase = "nota"; mudou();
+  const quieto = show.discreto; juri(show.anima && !quieto && !poucoMovimento(), !quieto && som.abre(), { curta: .65, normal: 1, longa: 1.45 }[show.dur] || 1, fechaNota);
 }
-function apresenta(cantor, nota, extras, depois, fotos = () => []) {
+function apresenta(cantor, nota, extras, depois, fotos = () => [], juri = null) {
   roteiro.forEach(clearTimeout); roteiro = []; paraFesta(); aposNota = depois; E.placar = null; E.fase = "nota"; mudou();
   const n = nivelDe(nota), anima = show.anima && !show.discreto && !poucoMovimento(), k = { curta: .65, normal: 1, longa: 1.45 }[show.dur] || 1;
   const c = $("cena"), num = el("div", { class: "sn-num" }, "0"), titulo = el("div", { class: "sn-titulo" }), frase = el("p", { class: "sn-frase" }), medalhas = el("div", { class: "sn-medalhas" });
@@ -1555,7 +1876,7 @@ function apresenta(cantor, nota, extras, depois, fotos = () => []) {
   };
   const quem = el("div", { class: "sn-quem" }, cantor), sair = el("button", { class: "btn sn-sai", onclick: fechaNota }, "Continuar");
   $("palco").classList.toggle("discreto-nota", show.discreto);
-  if (show.discreto) { c.replaceChildren(quem, roda, titulo, medalhas, sair); revela(); extras.forEach(x => medalhas.append(el("span", {}, x))); return agenda(5 * k, () => { const l = fotos(); if (l.length) mostraFotos(cantor, nota, n, l, false, false, k); else fechaNota(); }); }
+  if (show.discreto) { c.replaceChildren(quem, roda, titulo, medalhas, sair); revela(); extras.forEach(x => medalhas.append(el("span", {}, x))); const fim = () => { const l = fotos(); if (l.length) mostraFotos(cantor, nota, n, l, false, false, k); else fechaNota(); }; return agenda(5 * k, () => juri ? juri(false, false, k, fim) : fim()); }
 
   // 1. suspense  2. contagem  3. revelação  4. medalhas  5. sai sozinho
   const T1 = 2.6 * k, T2 = T1 + 3.4 * k, ficar = Math.max(4.6, 5.6 * k) + extras.length * 1.1, chamada = el("div", { class: "sn-chamada" }, "VAMOS DESCOBRIR SUA NOTA!");
@@ -1579,7 +1900,8 @@ function apresenta(cantor, nota, extras, depois, fotos = () => []) {
   extras.forEach((x, i) => agenda(T2 + 2.2 + i * 1.3, () => { medalhas.append(el("span", {}, x)); if (toca) som.recorde(0); }));
   // A voz entra logo depois da pancada da revelação
   agenda(T2 + 1, () => voz.fala(cantor + "! " + nota + (nota === 1 ? " ponto! " : " pontos! ") + n.titulo.charAt(0) + n.titulo.slice(1).toLowerCase() + " " + comentario + " " + extras.join(" ")));
-  agenda(T2 + ficar, () => depoisDaVoz(() => { const l = fotos(); if (l.length) mostraFotos(cantor, nota, n, l, anima, toca, k); else fechaNota(); }));
+  const fim = () => { const l = fotos(); if (l.length) mostraFotos(cantor, nota, n, l, anima, toca, k); else fechaNota(); };
+  agenda(T2 + ficar, () => depoisDaVoz(() => juri ? juri(anima, toca, k, fim) : fim()));
 }
 function fechaNota() {
   if (E.fase !== "nota") return;
@@ -1588,14 +1910,14 @@ function fechaNota() {
 }
 
 /* ---- ajustes do show ---- */
-const OPCOES = { liga: "sh-liga", mic: "sh-mic", anima: "sh-anima", som: "sh-som", frases: "sh-frases", discreto: "sh-discreto", voz: "sh-voz", fotos: "sh-fotos" };
+const OPCOES = { liga: "sh-liga", mic: "sh-mic", anima: "sh-anima", som: "sh-som", frases: "sh-frases", discreto: "sh-discreto", voz: "sh-voz", fotos: "sh-fotos", juri: "sh-juri" };
 function mostraAjustesDoShow() {
   for (const k in OPCOES) $(OPCOES[k]).checked = show[k];
   const vozes = voz.lista(); $("sh-vozes").replaceChildren(el("option", { value: "" }, vozes.length ? "Automática" : "Nenhuma voz em português neste navegador"), ...vozes.map(v => el("option", { value: v.voiceURI }, v.name.replace(/^Microsoft /, "") + (v.localService ? "" : " (pela internet)")))); $("sh-vozes").value = vozes.some(v => v.voiceURI === show.vozNome) ? show.vozNome : "";
-  $("sh-volume").value = show.volume; $("sh-dur").value = show.dur;
+  $("sh-minimo").value = show.minimo; $("sh-volume").value = show.volume; $("sh-dur").value = show.dur;
   if (!$("sh-nivel").options.length) $("sh-nivel").append(...NIVEIS.map(n => el("option", { value: n.id }, n.emoji + " " + n.titulo)));
 }
-function leAjustesDoShow() { for (const k in OPCOES) show[k] = $(OPCOES[k]).checked; show.volume = +$("sh-volume").value; show.dur = $("sh-dur").value; show.vozNome = $("sh-vozes").value; memoria.grava("show", show); }
+function leAjustesDoShow() { for (const k in OPCOES) show[k] = $(OPCOES[k]).checked; show.volume = +$("sh-volume").value; show.dur = $("sh-dur").value; show.vozNome = $("sh-vozes").value; show.minimo = +$("sh-minimo").value; memoria.grava("show", show); }
 async function salvaAjustesDoShow() {
   const antes = show.mic; som.acorda(); leAjustesDoShow();
   if (show.mic && !antes) try { (await navigator.mediaDevices.getUserMedia({ audio: true })).getTracks().forEach(t => t.stop()); }
@@ -1607,7 +1929,8 @@ function demonstra() {
   const i = NIVEIS.findIndex(n => n.id === $("sh-nivel").value), teto = i ? NIVEIS[i - 1].min - 1 : 100;
   // Não mexe na fila nem salva a nota
   E.atual = { id: "demo", video: "", titulo: "Demonstração", cantor: "Você", canal: "" };
-  apresenta("Você", Math.round(sai(NIVEIS[i].min, teto)), i < 2 ? ["🥇 Novo recorde pessoal!"] : [], () => { E.atual = null; E.fase = "parado"; if (iniciado && E.fila.length) proxima(); else mudou(); }, () => show.fotos ? fotosDeExemplo() : []);
+  apresenta("Você", Math.round(sai(NIVEIS[i].min, teto)), i < 2 ? ["🥇 Novo recorde pessoal!"] : [], () => { E.atual = null; E.fase = "parado"; if (iniciado && E.fila.length) proxima(); else mudou(); }, () => show.fotos ? fotosDeExemplo() : [],
+    show.juri ? (anima, toca, k, segue) => { const pct = Math.round(sai(JURI[i].min, i ? JURI[i - 1].min - 1 : 100)), n = 100; mostraJuri("Você", { n, s: pct, pct, vale: true }, anima, toca, k, segue); } : null);
 }
 
 /* ---------- 9. INÍCIO ---------- */
@@ -1616,7 +1939,10 @@ addEventListener("DOMContentLoaded", () => {
   $("f-busca").onsubmit = pesquisar;
   document.querySelectorAll("[name=tipo]").forEach(r => r.onchange = () => { if ($("q").value.trim()) pesquisar(); });
   $("b-link").onclick = () => abreLink("");
-  $("f-cantor").onsubmit = confirmaCantor; $("f-link").onsubmit = confirmaLink;
+  $("c-ok").onclick = () => mandaCantores(); $("c-dupla").onchange = () => desenhaCantores(); $("f-novo").onsubmit = novoNoPedido;
+  $("q-publico").onclick = () => souEu(PUBLICO); $("d-quem").oncancel = e => { if (!E.voce) e.preventDefault(); };
+  document.querySelectorAll("[data-area]").forEach(b => b.onclick = () => abreArea(b.dataset.area));
+  $("v-nao").onclick = () => votar(0); $("v-sim").onclick = () => votar(1); $("voce").onclick = () => perguntaQuem(); $("f-link").onsubmit = confirmaLink;
   document.querySelectorAll("[data-fecha]").forEach(b => b.onclick = () => b.closest("dialog").close());
   const pedeControle = t => pede({ t }).then(r => r.erro && recado(r.erro, true));
   $("b-play").onclick = () => CONVIDADO ? pedeControle("alterna") : alterna();
@@ -1640,13 +1966,17 @@ addEventListener("DOMContentLoaded", () => {
   const s = memoria.le("sessao", null);
   if (s) { E.fila = Array.isArray(s.fila) ? s.fila : []; E.atual = s.atual || null; posicao = s.posicao || 0; if (E.atual) E.fase = "pronto"; }
   E.controle = memoria.le("controle", false);
-  if (TESTE) { $("aviso").hidden = false; $("aviso").textContent = "Versão de teste: fotos, melhores momentos e voz. A versão normal continua em appsarpi.github.io/karaoke"; }
+  if (TESTE) { $("aviso").hidden = false; $("aviso").textContent = "Versão de teste: participantes, júri popular, fotos e voz. A versão normal continua em appsarpi.github.io/karaoke"; }
   if (window.crypto && crypto.subtle) cofre.abre().then(avisaCelulares).catch(() => {});
   registra("página aberta"); mudou(); aplicaVolume(); setInterval(() => { andamento(); olhaPreparo(); }, 400);
 
   $("volume").oninput = e => { volume = +e.target.value; mudo = false; memoria.grava("volume", volume); aplicaVolume(); };
   $("b-mudo").onclick = () => { mudo = !mudo; aplicaVolume(); };
   $("b-tv").onclick = () => modoTv(true); $("b-sair-tv").onclick = () => modoTv(false); $("b-cheia").onclick = telaCheia;
+  Object.values(festa.aparelhos).forEach(a => { if (Date.now() - (a.em || 0) > VALIDADE) a.velho = true; });
+  for (const d in festa.aparelhos) if (festa.aparelhos[d].velho) delete festa.aparelhos[d];
+  leNotas().forEach(x => x.ap && publica(x.ap)); vinculaAntigas(); salvaFesta();
+  $("b-festa").onclick = () => { $("p-erro").hidden = true; desenhaParticipantes(true); $("d-festa").showModal(); }; $("f-pessoa").onsubmit = novoParticipante; $("p-traz").onclick = trazNomes; $("p-encerra").onclick = encerraFesta;
   $("sh-demo").onclick = demonstra; $("sh-zera").onclick = () => { $("d-ajustes").close(); confirma("Zerar todas as notas?", "Os recordes de todo mundo serão apagados.", "Zerar notas", () => { memoria.grava("notas", []); memoria.grava("medidas", []); desenha(); avisaCelulares(); recado("Notas zeradas"); }); };
   $("b-ajustes").onclick = abreAjustes; $("f-ajustes").onsubmit = salvaAjustes; $("b-convidar").onclick = convida;
   $("s-sala").onclick = () => { $("d-ajustes").close(); confirma("Trocar o código da sala?", "Os celulares conectados saem e precisam entrar com o código novo. A fila continua.", "Trocar código", () => { sala = null; mostraConvite(false); abreSala(); }); };
